@@ -34,6 +34,7 @@
 .home-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 20px; margin-top: 10px !important; font-size: clamp(36px, 3.4vw, 49px); font-weight: 750; letter-spacing: -.055em; line-height: 1.18; }
 .home-title-role { font-size: clamp(19px, 1.9vw, 25px); font-weight: 550; letter-spacing: -.035em; }
 .home-intro { font-size: 14px; line-height: 1.9; max-width: 490px; }
+.home-highlight-text { white-space: pre-line; }
 .home-person-meta { display: inline-block; margin-top: 12px !important; color: var(--home-muted); font-size: 12px; }
 .home-resume-link { display: inline-flex; align-items: center; min-height: 44px; margin-left: 22px; text-decoration: underline; text-underline-offset: 5px; font-size: 12px; font-weight: 650; }
 .home-resume-link:hover { color: var(--home-orange); }

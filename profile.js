@@ -11,7 +11,7 @@ window.PORTFOLIO_DATA = {
   "introHighlights": [
     {
       "title": "本硕211 · 海外交流",
-      "text": "暨南大学硕士在读，石河子大学本科；赴匈牙利交流学习。"
+      "text": "暨南大学硕士在读，石河子大学本科；\n赴匈牙利交流学习。"
     },
     {
       "title": "游戏策划 · 编导经历",
