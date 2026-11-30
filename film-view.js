@@ -50,7 +50,7 @@
     view.append(poster);
 
     const content = element('div', 'film-view-content');
-    content.append(element('p', 'film-view-meta', 'AIGC 动画短片 · 5分13秒'));
+    content.append(element('p', 'film-view-meta', ['AIGC 动画短片 · 5分13秒', project.role].filter(Boolean).join(' · ')));
     content.append(element('h' + level, 'film-view-title', title));
     content.append(element('p', 'film-view-summary', project.summary || '少年阿鲁纳进入东巴画中的世界，以三段史诗串联“失色、凝滴、复色”，最终回到现实参与绘画。'));
 

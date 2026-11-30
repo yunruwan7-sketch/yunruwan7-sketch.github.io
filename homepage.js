@@ -36,14 +36,6 @@
     return node;
   }
 
-  function tags(values, className) {
-    const group = element('div', className || 'home-tags');
-    values.forEach(function (value) {
-      group.append(element('span', 'home-tag', value));
-    });
-    return group;
-  }
-
   function sectionHeading(title, description, index, english) {
     const header = element('header', 'home-section-heading');
     const titleGroup = element('div', 'home-section-heading-copy');
@@ -122,15 +114,11 @@
   const gamePresentation = {
     'workplace-oasis': {
       className: 'home-game-oasis',
-      label: '元素合成 · 植物养成',
-      caption: '游戏封面',
-      summary: '围绕“生长”，将元素获取、天气合成与植物养成串联成一次完整的单局体验。'
+      label: '元素合成 · 植物养成'
     },
     'band-rhythm': {
       className: 'home-game-band',
-      label: '节奏战斗',
-      caption: '作品封面',
-      summary: '按谱面移动，拾取并消耗音符，在 Boss 预警中选择跳跃、攻击与反弹。'
+      label: '节奏战斗'
     },
     'train-rescue': {
       className: 'home-game-train',
@@ -138,17 +126,14 @@
     },
     'sheep-castle': {
       className: 'home-game-sheep',
-      label: '跑酷解谜',
-      caption: '作品封面',
-      summary: '将自动跑酷与城堡解谜结合，通过能力解锁、跨关回访与隐藏路线组织逃脱。'
+      label: '跑酷解谜'
     }
   };
 
   function renderGameCard(project) {
     const content = gamePresentation[project.id];
     const card = element('article', 'home-game-card ' + content.className);
-    const highlights = project.featuredHighlights || [];
-    const featured = highlights.length > 0;
+    const featured = project.featured === true;
     card.classList.toggle('home-game-featured', featured);
     card.dataset.project = project.id;
     if (project.coverImage) {
@@ -164,6 +149,7 @@
     const copy = element('div', 'home-game-copy');
     copy.append(element('p', 'home-game-type', [featured && '主推项目', project.engine, content.label].filter(Boolean).join(' · ')));
     copy.append(element('h3', 'home-game-title', project.title));
+    copy.append(element('p', 'home-game-summary', project.summary));
     const eventLabel = project.eventLabel || project.team;
     if (eventLabel || project.period) {
       const event = element('p', 'home-game-event');
@@ -171,13 +157,7 @@
       if (project.period) event.append(element('span', 'home-game-period', project.period));
       copy.append(event);
     }
-    copy.append(element('p', 'home-game-summary', content.summary || project.summary));
     if (project.role) copy.append(element('p', 'home-project-role', project.role));
-    if (featured) {
-      const list = element('ul', 'home-game-highlights');
-      highlights.forEach(function (highlight) { list.append(element('li', '', highlight)); });
-      copy.append(list);
-    }
     copy.append(projectActions(project, featured ? '查看项目详情' : undefined));
     card.append(copy);
     return card;
@@ -205,7 +185,7 @@
   function renderGames(projects, data) {
     const section = element('section', 'home-section home-games');
     section.id = 'games';
-    section.append(sectionHeading('游戏项目', '4个项目 · 唯一策划 · 设计、实现与交付', '01', 'GAME PROJECTS'));
+    section.append(sectionHeading('游戏项目', '', '01', 'GAME PROJECTS'));
     const grid = element('div', 'home-games-grid');
     ['train-rescue', 'workplace-oasis', 'band-rhythm', 'sheep-castle'].forEach(function (id) {
       if (projects.has(id)) grid.append(renderGameCard(projects.get(id)));
@@ -218,7 +198,7 @@
   function renderAnalysis(project) {
     const section = element('section', 'home-section home-analysis');
     section.id = 'analysis';
-    section.append(sectionHeading('游戏拆解', '从规则出发，理解体验。', '02', 'DESIGN ANALYSIS'));
+    section.append(sectionHeading('游戏拆解', '', '02', 'DESIGN ANALYSIS'));
     const panel = element('article', 'home-analysis-panel');
     const copy = element('div', 'home-analysis-copy');
     copy.append(element('p', 'home-eyebrow', '独立拆解 · 42页报告'));
@@ -235,7 +215,7 @@
       } else {
         heading.append(element('span', 'home-analysis-reference', highlight.reference));
       }
-      system.append(heading, tags(highlight.keywords));
+      system.append(heading);
       system.append(element('p', 'home-analysis-insight', highlight.insight));
       systems.append(system);
     });

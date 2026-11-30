@@ -722,7 +722,7 @@
     const copy = node('div', 'overview-copy');
     const labels = project.category === 'aigc' ? ['故事与主题', '叙事与制作', '创作工作']
       : project.category === 'analysis' ? ['分析范围', '拆解重点', '分析与建议']
-      : ['设计目标', '核心玩法与规则', project.contributionTitle || '我负责的部分'];
+      : ['设计目标', '设计取舍', project.contributionTitle || '我负责的部分'];
     if (project.designGoal) copy.append(caseBlock(labels[0], project.designGoal));
     if (project.coreDesign) copy.append(caseBlock(labels[1], project.coreDesign));
     if (array(project.contributions).length) copy.append(caseBlock(labels[2], project.contributions, true));

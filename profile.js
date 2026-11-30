@@ -19,7 +19,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "title": "游戏开发 · 主策与实现",
-      "text": "担任4个游戏项目唯一策划，负责规则、配置与需求输出，并参与 Unity／Godot 交互逻辑实现、调试和 Demo 交付。"
+      "text": "担任四款游戏主策，负责玩法规则与原型验证。"
     }
   ],
   "email": "2861127300@qq.com",
@@ -148,15 +148,11 @@ window.PORTFOLIO_DATA = {
       "status": "Demo / 设计案",
       "period": "2026.09",
       "team": "Global Game Jam",
-      "role": "主策，参与 Unity C# 原型逻辑接入与调试，并生成部分音效",
-      "summary": "围绕“生长”设计约3分钟单局，串联元素获取、天气合成与植物养成，通过水分区间停留时间判定6种植物结局。",
-      "designGoal": "将“生长”主题转化为约3分钟的单局体验，通过元素、天气与植物养成组织玩家的操作与选择。",
-      "coreDesign": "配置6种元素与0—100范围的三资源；以水分区间停留时间判定6种植物结局，配合背包分类、双槽合成、结算预览与异常配对规则。",
+      "role": "主策 · 资源与养成",
+      "summary": "把自然和情绪元素配成天气瓶，调节水分与光照，养出不同形态的工位植物。",
+      "coreDesign": "自然元素常驻，方便试配。办公事件逐步投放情绪元素，让玩家解锁新的天气瓶配方。",
       "contributions": [
-        "设计元素获取、天气合成与植物养成的玩法及数值规则。",
-        "设计背包分类、双槽合成、结算预览和异常配对规则。",
-        "输出流程、配置表及美术／UI／音效需求，对接程序与美术落地Demo。",
-        "将配方与三资源规则转成可执行配置，参与双槽合成、背包投放与结算反馈的原型接入和异常条件联调；生成并接入部分音效。"
+        "设计自然元素互配、与情绪元素混配两类配方，按水分停留最久的区间决定植物形态，用收集册剪影引导复玩。"
       ],
       "validation": [],
       "tags": [
@@ -206,7 +202,7 @@ window.PORTFOLIO_DATA = {
       "videoPoster": "./assets/work/oasis-demo-poster.jpg",
       "eventLabel": "Global Game Jam",
       "eventPeriod": "2026.09.04—09.06",
-      "eventBackground": "2026年9月4日至6日，团队在 Global Game Jam 中国合作赛事中用48小时完成《工位绿洲》原型。",
+      "eventBackground": "在 Global Game Jam 中国合作赛事中用 48 小时完成团队原型。",
       "eventSourceUrl": "https://globalgamejam.org/zh-hans/node/1993"
     },
     {
@@ -215,16 +211,13 @@ window.PORTFOLIO_DATA = {
       "category": "game",
       "engine": "Unity",
       "status": "Game Jam · PC Demo",
-      "period": "2026.10—至今",
+      "period": "2026.09—10",
       "team": "2026 TapTap「聚光灯21天游戏创作挑战」",
-      "role": "主策",
-      "summary": "少女乐队题材的节奏战斗：按谱面移动，拾取并消耗攻击音符，在Boss预警中选择跳跃、攻击或反弹，并通过连奏逐次输出。",
-      "designGoal": "将节拍输入、场地位置和音符资源组织成可读、可配置的战斗选择。",
-      "coreDesign": "开局自带吉他，攻击与反弹消耗攻击音符；配置攻击、回复、护盾、增伤四类八种音符。场地颜色影响伤害，不改变BPM和拍点；连奏每个有效输出节点同样消耗音符。",
+      "role": "主策 · 战斗与数值",
+      "summary": "跟着节拍移动、拾取音符，决定用它进攻，还是留着反弹 Boss 的攻击。",
+      "coreDesign": "按普通路线的音符供给和有效攻击拍数倒推 Boss 血量，让玩家漏拍后仍有机会在曲末高潮取胜。",
       "contributions": [
-        "编排谱面移动、Boss预警与Space节点规则，明确输入互斥和动作条件。",
-        "细化攻击、回复、护盾、增伤四类八种音符的效果、叠加与消耗规则。",
-        "依据资源供给和可用输出窗口试算Boss生命，整理动画、UI与音效需求。"
+        "编排 Boss 预警与攻击节奏，以全 Good 预计伤害的 85% 设定初测血量。"
       ],
       "validation": [
         "原案保留首关数值、资源可达性和操作判定的试玩校准项。"
@@ -321,7 +314,7 @@ window.PORTFOLIO_DATA = {
       "contributionTitle": "我的职责",
       "eventLabel": "TapTap 聚光灯21天游戏创作挑战",
       "eventPeriod": "2026.10.01—10.21",
-      "eventBackground": "参加2026 TapTap「聚光灯21天游戏创作挑战」，围绕「涌现」主题展开创作。赛事创作期为10月1—21日，《失序乐章》于10月22日在TapTap上线。",
+      "eventBackground": "围绕「涌现」主题创作，10 月 22 日上线 TapTap。",
       "eventSourceUrl": "https://www.taptap.cn/moment/842437352541388887?group_id=792849",
       "reelPageUrl": "https://www.taptap.cn/app/987871?os=pc",
       "reelDuration": "01:03",
@@ -334,21 +327,17 @@ window.PORTFOLIO_DATA = {
       "category": "game",
       "status": "可运行 Demo",
       "period": "2026.10—11",
-      "team": "第十届 MAKERS 游戏开发大赛 · 南京大学与网易雷火",
+      "team": "第十届网易雷火 MAKERS 游戏开发大赛",
       "engine": "Unity",
       "roleLabel": "我的职责",
-      "role": "团队唯一策划",
-      "contributionTitle": "程序与美术需求",
-      "featuredHighlights": [
-        "调查册 · 证据配对与动机验证",
-        "昼夜分支 · 求助选择与行动时限",
-        "交互反馈 · 触发条件与美术需求"
-      ],
-      "summary": "一封被撕碎的回信牵出列车危机。玩家拼回原信、核对证言，再决定把发现告诉谁。",
-      "designGoal": "把人证和物证串成一条调查线。玩家先用证言配对寄件人，再找物证验证动机。",
-      "coreDesign": "白天选择告诉谁，会改变夜间的准备条件。行动窗口关闭后，已经开始的操作仍可完成。",
+      "role": "主策 · 系统与分支设计",
+      "contributionTitle": "设计与验证",
+      "featured": true,
+      "summary": "在车厢间搜证、核对证词，决定向谁求助，在午夜前阻止列车爆炸。",
+      "coreDesign": "物品栏记录持有的道具，调查册保留已知线索，让玩家放回物证后仍可推理。成就与结局统一收藏，跨周目保留。",
       "contributions": [
-        "给程序写清走近后才触发，给美术标注双页调查册和单目标金边。"
+        "用 XMind 梳理分支前置与互斥条件，分开判定行动截止和结局结算。",
+        "用画圈密封、拼合碎纸穿插多步推理，平衡挑战与舒适，维持心流。"
       ],
       "validation": [
         "在 Unity 中跑通白天调查与夜间行动，验证全部 4 种结局、场景交互及存档恢复。"
@@ -439,7 +428,7 @@ window.PORTFOLIO_DATA = {
         }
       ],
       "mediaStatus": "available",
-      "eventLabel": "第十届 MAKERS 游戏开发大赛"
+      "eventLabel": "第十届网易雷火 MAKERS 游戏开发大赛"
     },
     {
       "id": "sheep-castle",
@@ -447,20 +436,17 @@ window.PORTFOLIO_DATA = {
       "shortTitle": "《逃离女巫城堡》",
       "category": "game",
       "status": "可试玩 Demo",
-      "period": "",
+      "period": "2026.11",
       "team": "thatgamejam · thatgamecompany",
       "engine": "Godot",
       "roleLabel": "我的职责",
-      "role": "主策，参与 Godot GDScript 交互实现与调试",
+      "role": "主策 · 关卡与原型验证",
       "contributionTitle": "我的职责",
-      "summary": "将自动跑酷与城堡解谜结合，以5关、8张独立地图组织能力获取、跨关回访和路线选择，关联普通失败、真正逃脱与隐藏逃脱三种结局。",
-      "designGoal": "让能力解锁改变玩家对旧路线的理解，以回访、探索和隐藏路径组织逃脱过程。",
-      "coreDesign": "反重力开启镜内地图，大力士解锁暗室，隐藏二段跳服务隐藏路线；通过能力门槛、线索和真正到达室外的边界区分结局。交互采用范围内新按下判定，区分永久能力、钥匙与本关检查点进度。",
+      "summary": "边跑边躲机关，用反重力重返旧关，拿到钥匙打开逃生路线。",
+      "coreDesign": "在镜中世界对调跳跃键与滑铲键，让玩家遇到熟悉的障碍时重新判断操作。",
       "contributions": [
-        "设计能力获取与跨关回访机制，规划普通路线和隐藏路线的能力门槛。",
-        "设计主线、探索线与隐藏路线，并组织对应的线索和逃脱结局。",
-        "细化交互窗口、重试条件，以及永久能力与关卡进度的规则。",
-        "参与 Godot GDScript 实现与调试：接入中英文切换，迭代空间冲刺速度与圆环反馈、镜中重力教程、音频和存档。"
+        "用 Figma 逐关画原型，结合 ChatGPT 梳理通关条件。",
+        "在 Godot 中用 Codex 做 Vibe Coding，验证获得反重力后能否回访取钥、开启新路。"
       ],
       "validation": [
         "围绕空间冲刺节奏、镜中操作引导与慢动作连贯性持续迭代；已提供中英文网页试玩。"
@@ -534,7 +520,7 @@ window.PORTFOLIO_DATA = {
       "mediaStatus": "available",
       "coverPending": false,
       "eventLabel": "thatgamejam · thatgamecompany",
-      "eventBackground": "参加thatgamecompany主办的thatgamejam。这是一项面向全球创作者的两周游戏创作活动；本项目结合自动跑酷与城堡解谜，设计能力解锁、跨关回访与隐藏路线。",
+      "eventBackground": "在 thatgamejam 的两周创作期内完成原型。",
       "eventSourceUrl": "https://thatgamecompany.com/thatgamecompany-launches-thatgamejam-a-new-game-jam-focused-on-creativity-and-emotion/",
       "coverAlt": "逃离女巫城堡主界面使用的原始封面画面",
       "coverCaption": "游戏封面原画",
@@ -554,32 +540,25 @@ window.PORTFOLIO_DATA = {
       "period": "2026.09",
       "team": "独立分析",
       "role": "系统分析与改版建议",
-      "summary": "横向对比《三国志幻想大陆2：枭之歌》、前作与《魔灵召唤》的战斗机制、养成深度和付费结构，分析共享战意带来的战术选择，以及中期养成的追赶压力。",
+      "summary": "在九宫格中布阵，全队共用战意施法。报告梳理战斗与养成的系统交互，并横向对比本作、前作与《魔灵召唤》的战斗、养成和付费。",
       "analysisHighlights": [
         {
+          "title": "系统交互",
+          "insight": "推图和挂机产出养成材料，武将变强后能挑战更难的关卡，稀有掉落又用于下一轮培养。",
+          "reference": "查看报告第9页",
+          "sourcePage": 9
+        },
+        {
           "title": "横向对比",
-          "keywords": ["战斗机制", "养成深度", "付费结构"],
-          "insight": "战斗上，前作采用六人横排，《魔灵召唤》强调九宫格站位，本作将九宫格与全队共享战意结合，释放技能时还需权衡全队资源。",
+          "insight": "前作用六人横排，《魔灵召唤》采用九宫格站位，本作在九宫格上加入全队共享战意。",
           "reference": "查看报告第5页",
           "sourcePage": 5
         },
         {
-          "title": "战斗系统",
-          "keywords": ["九宫格站位", "共享战意", "自动战斗"],
-          "insight": "共享战意让技能释放成为全队公共资源的取舍；站位与自动战斗条件共同影响策略。",
-          "reference": "报告第10—11页"
-        },
-        {
-          "title": "养成与付费",
-          "keywords": ["觉醒", "风物", "装备", "抽卡"],
-          "insight": "结合养成与卡池结构分析投入深度，指出觉醒段差会加重中期追赶压力。",
-          "reference": "报告第16—21、28页"
-        },
-        {
-          "title": "优化建议",
-          "keywords": ["同段匹配", "日常5选3", "关卡阵容推荐"],
-          "insight": "围绕追赶压力、日常负担和阵容配置成本，分别提出匹配、任务减负与策略支持方案。",
-          "reference": "报告第39页"
+          "title": "体验与建议",
+          "insight": "自动战斗能自定义施法条件，但新手配置成本高。建议按关卡提供可直接试用的策略。",
+          "reference": "查看报告第39页",
+          "sourcePage": 39
         }
       ],
       "designGoal": "梳理核心循环与系统结构，识别养成深度、追赶压力等结构性矛盾，并在保留核心循环的前提下寻找调整空间。",
@@ -860,7 +839,7 @@ window.PORTFOLIO_DATA = {
       "period": "2026.07—2026.09",
       "team": "AIGC动画短片",
       "role": "内容策划与AIGC制作",
-      "summary": "少年阿鲁纳进入东巴画中的世界，经历《创世纪》《黑白战争》《鲁般鲁饶》三段史诗，以“失色—凝滴—复色”展开故事，最终回到现实参与东巴画绘制。",
+      "summary": "少年阿鲁纳走进东巴画，在三段纳西史诗中找回失去的色彩。",
       "designGoal": "以东巴画与纳西文化为背景，把三段史诗组织成连贯的动画叙事。",
       "coreDesign": "围绕入画、理解史诗、凝滴复色与回到现实安排情节和镜头，并以角色资产、关键帧和视觉状态控制画面连续性。",
       "contributions": [
