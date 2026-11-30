@@ -114,7 +114,7 @@
   const gamePresentation = {
     'workplace-oasis': {
       className: 'home-game-oasis',
-      label: '元素合成 · 植物养成'
+      label: '元素合成 · 模拟养成'
     },
     'band-rhythm': {
       className: 'home-game-band',
@@ -147,7 +147,7 @@
       card.append(art);
     }
     const copy = element('div', 'home-game-copy');
-    copy.append(element('p', 'home-game-type', [featured && '主推项目', project.engine, content.label].filter(Boolean).join(' · ')));
+    copy.append(element('p', 'home-game-type', [project.engine, content.label].filter(Boolean).join(' · ')));
     copy.append(element('h3', 'home-game-title', project.title));
     copy.append(element('p', 'home-game-summary', project.summary));
     const eventLabel = project.eventLabel || project.team;
@@ -157,7 +157,6 @@
       if (project.period) event.append(element('span', 'home-game-period', project.period));
       copy.append(event);
     }
-    if (project.role) copy.append(element('p', 'home-project-role', project.role));
     copy.append(projectActions(project, featured ? '查看项目详情' : undefined));
     card.append(copy);
     return card;

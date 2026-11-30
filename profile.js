@@ -11,15 +11,15 @@ window.PORTFOLIO_DATA = {
   "introHighlights": [
     {
       "title": "本硕211 · 海外交流",
-      "text": "暨南大学硕士在读，石河子大学本科；曾赴匈牙利交流学习。"
+      "text": "暨南大学硕士在读，石河子大学本科；赴匈牙利交流学习。"
     },
     {
-      "title": "游戏策划 · 内容制作",
+      "title": "游戏策划 · 编导经历",
       "text": "巨人网络《名将杀》系统策划实习；另有唯品会编导、央视导演组实习经历。"
     },
     {
-      "title": "游戏开发 · 主策与实现",
-      "text": "担任四款游戏主策，负责玩法规则与原型验证。"
+      "title": "开发引擎 · AIGC工具",
+      "text": "参与多次gamejam，负责玩法系统交互设计与原型验证；同时熟练AIGC创作和Vibecoding。"
     }
   ],
   "email": "2861127300@qq.com",
@@ -53,13 +53,13 @@ window.PORTFOLIO_DATA = {
   "skillApplications": [
     {
       "title": "规则与数值",
-      "tools": "XMind · Excel · VLOOKUP",
+      "tools": "XMind · Excel · XLOOKUP",
       "application": "梳理系统流程与状态关系，维护配置表，试算资源产耗与战斗数值。",
       "evidence": "配方与资源配置、音符消耗、Boss血量方案"
     },
     {
       "title": "界面与原型",
-      "tools": "Figma · Unity C# · Godot GDScript · Git",
+      "tools": "Figma · Unity C# · Godot · Git",
       "application": "输出界面与交互标注，参与2D原型、交互逻辑、配置接入和调试，将设计规则落到 Demo。",
       "evidence": "调查册与任务引导、战斗UI、合成与跑酷解谜原型"
     },
@@ -149,7 +149,7 @@ window.PORTFOLIO_DATA = {
       "period": "2026.09",
       "team": "Global Game Jam",
       "role": "主策 · 资源与养成",
-      "summary": "把自然和情绪元素配成天气瓶，调节水分与光照，养出不同形态的工位植物。",
+      "summary": "玩家组合自然元素与事件道具生成天气瓶，并通过调整阳光、水分和养分，在单局内培育不同形态的植物。",
       "coreDesign": "自然元素常驻，方便试配。办公事件逐步投放情绪元素，让玩家解锁新的天气瓶配方。",
       "contributions": [
         "设计自然元素互配、与情绪元素混配两类配方，按水分停留最久的区间决定植物形态，用收集册剪影引导复玩。"
@@ -214,7 +214,7 @@ window.PORTFOLIO_DATA = {
       "period": "2026.09—10",
       "team": "2026 TapTap「聚光灯21天游戏创作挑战」",
       "role": "主策 · 战斗与数值",
-      "summary": "跟着节拍移动、拾取音符，决定用它进攻，还是留着反弹 Boss 的攻击。",
+      "summary": "玩家踩着节拍在棋盘上走位，拾取音符，选择主动进攻或反弹来袭的攻击，在曲终前击败 Boss。",
       "coreDesign": "按普通路线的音符供给和有效攻击拍数倒推 Boss 血量，让玩家漏拍后仍有机会在曲末高潮取胜。",
       "contributions": [
         "编排 Boss 预警与攻击节奏，以全 Good 预计伤害的 85% 设定初测血量。"
@@ -333,7 +333,7 @@ window.PORTFOLIO_DATA = {
       "role": "主策 · 系统与分支设计",
       "contributionTitle": "设计与验证",
       "featured": true,
-      "summary": "在车厢间搜证、核对证词，决定向谁求助，在午夜前阻止列车爆炸。",
+      "summary": "玩家扮演车尾的维修工，意外得知列车将在午夜爆炸，用 A、D 键穿行车厢，按 F 搜查物品、询问工友，通过拼合纸条等小游戏寻找自救的办法。",
       "coreDesign": "物品栏记录持有的道具，调查册保留已知线索，让玩家放回物证后仍可推理。成就与结局统一收藏，跨周目保留。",
       "contributions": [
         "用 XMind 梳理分支前置与互斥条件，分开判定行动截止和结局结算。",
@@ -442,7 +442,7 @@ window.PORTFOLIO_DATA = {
       "roleLabel": "我的职责",
       "role": "主策 · 关卡与原型验证",
       "contributionTitle": "我的职责",
-      "summary": "边跑边躲机关，用反重力重返旧关，拿到钥匙打开逃生路线。",
+      "summary": "玩家操控小羊跳跃、滑铲，躲过沿途的机关，再利用镜中倒转的重力重返旧关，拿到钥匙逃出女巫城堡。",
       "coreDesign": "在镜中世界对调跳跃键与滑铲键，让玩家遇到熟悉的障碍时重新判断操作。",
       "contributions": [
         "用 Figma 逐关画原型，结合 ChatGPT 梳理通关条件。",
@@ -848,7 +848,7 @@ window.PORTFOLIO_DATA = {
         "运用参考图、提示词与镜头衔接控制视觉一致性。"
       ],
       "validation": [],
-      "award": "“发现非遗之美”全国一等奖",
+      "award": "全国非遗一等奖",
       "tags": [
         "叙事结构",
         "分镜与视觉一致性",
