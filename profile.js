@@ -26,8 +26,8 @@ window.PORTFOLIO_DATA = {
   "phone": "17856820690",
   "githubUrl": "https://github.com/yunruwan7-sketch",
   "itchUrl": "https://manunyeo.itch.io/",
-  "resumePdf": "./assets/resume.pdf?v=f907d8a40bdd",
-  "resumePreview": "./assets/resume-preview.png?v=f70fa725fac4",
+  "resumePdf": "./assets/resume.pdf?v=551826904960",
+  "resumePreview": "./assets/resume-preview.png?v=c84204caffce",
   "developmentWorkflow": [
     {
       "title": "玩法与规则",
