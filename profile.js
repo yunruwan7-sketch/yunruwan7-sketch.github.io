@@ -26,8 +26,8 @@ window.PORTFOLIO_DATA = {
   "phone": "17856820690",
   "githubUrl": "https://github.com/yunruwan7-sketch",
   "itchUrl": "https://manunyeo.itch.io/",
-  "resumePdf": "./assets/resume.pdf?v=fc9526f4f0bd",
-  "resumePreview": "./assets/resume-preview.png?v=dbfc3da92c56",
+  "resumePdf": "./assets/resume.pdf?v=f907d8a40bdd",
+  "resumePreview": "./assets/resume-preview.png?v=f70fa725fac4",
   "developmentWorkflow": [
     {
       "title": "玩法与规则",
@@ -147,7 +147,7 @@ window.PORTFOLIO_DATA = {
       "engine": "Unity",
       "status": "Demo / 设计案",
       "period": "2026.09",
-      "team": "翌光计划｜武汉全球高校游戏创作挑战赛 · 武汉大学站",
+      "team": "Global Game Jam",
       "role": "主策，参与 Unity C# 原型逻辑接入与调试，并生成部分音效",
       "summary": "围绕“生长”设计约3分钟单局，串联元素获取、天气合成与植物养成，通过水分区间停留时间判定6种植物结局。",
       "designGoal": "将“生长”主题转化为约3分钟的单局体验，通过元素、天气与植物养成组织玩家的操作与选择。",
@@ -204,9 +204,9 @@ window.PORTFOLIO_DATA = {
       "reelLabel": "演示视频",
       "reelDuration": "01:30",
       "videoPoster": "./assets/work/oasis-demo-poster.jpg",
-      "eventLabel": "翌光计划 · 武汉大学站",
+      "eventLabel": "Global Game Jam",
       "eventPeriod": "2026.09.04—09.06",
-      "eventBackground": "参加「翌光计划｜武汉全球高校游戏创作挑战赛」武汉大学站，在2026年9月4—6日进行48小时团队创作。武汉大学信息管理学院是线下会场之一，赛事属于Global Game Jam中国合作赛事。",
+      "eventBackground": "2026年9月4日至6日，团队在 Global Game Jam 中国合作赛事中用48小时完成《工位绿洲》原型。",
       "eventSourceUrl": "https://globalgamejam.org/zh-hans/node/1993"
     },
     {
@@ -554,8 +554,15 @@ window.PORTFOLIO_DATA = {
       "period": "2026.09",
       "team": "独立分析",
       "role": "系统分析与改版建议",
-      "summary": "独立完成42页报告，拆解九宫格站位、共享战意与自动战斗，以及觉醒、风物、装备和抽卡付费；分析全队资源取舍与中期追赶压力，提出同段匹配、日常5选3和关卡阵容推荐。",
+      "summary": "横向对比《三国志幻想大陆2：枭之歌》、前作与《魔灵召唤》的战斗机制、养成深度和付费结构，分析共享战意带来的战术选择，以及中期养成的追赶压力。",
       "analysisHighlights": [
+        {
+          "title": "横向对比",
+          "keywords": ["战斗机制", "养成深度", "付费结构"],
+          "insight": "战斗上，前作采用六人横排，《魔灵召唤》强调九宫格站位，本作将九宫格与全队共享战意结合，释放技能时还需权衡全队资源。",
+          "reference": "查看报告第5页",
+          "sourcePage": 5
+        },
         {
           "title": "战斗系统",
           "keywords": ["九宫格站位", "共享战意", "自动战斗"],
@@ -578,7 +585,7 @@ window.PORTFOLIO_DATA = {
       "designGoal": "梳理核心循环与系统结构，识别养成深度、追赶压力等结构性矛盾，并在保留核心循环的前提下寻找调整空间。",
       "coreDesign": "分析九宫格站位、共享战意与编程式自动战斗；盘点7条养成线的产出消耗，以及卡池、礼包和整队付费深度。",
       "contributions": [
-        "独立完成42页系统拆解，梳理核心循环、战斗规则与养成付费结构。",
+        "独立完成42页系统拆解，横向对比本作、前作与《魔灵召唤》，梳理核心循环及战斗、养成与付费的关系。",
         "结合玩家差评识别养成深度与追赶压力等结构性矛盾。",
         "提出同段匹配、日常5选3及官方方案码推荐，并评估预期收益。"
       ],
@@ -1522,7 +1529,7 @@ window.PORTFOLIO_DATA = {
     {
       "title": "《三幻2：枭之歌》42页系统拆解",
       "type": "分析报告",
-      "description": "核心循环、战斗规则、养成付费结构及改版建议。",
+      "description": "横向对比本作、前作与《魔灵召唤》的战斗、养成及付费结构，结合玩家反馈提出改版建议。",
       "url": "https://ncntqap2jt5p.feishu.cn/slides/NdwGsoI5RlsDUAdNXwIclozknEd"
     },
     {

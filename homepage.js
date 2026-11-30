@@ -223,13 +223,18 @@
     const copy = element('div', 'home-analysis-copy');
     copy.append(element('p', 'home-eyebrow', '独立拆解 · 42页报告'));
     copy.append(element('h3', 'home-analysis-title', '《三国志幻想大陆2：枭之歌》'));
-    copy.append(element('p', 'home-analysis-summary', '从战斗决策、养成投入到体验负担，分析规则如何影响玩家选择。'));
+    copy.append(element('p', 'home-analysis-summary', project.summary));
     const systems = element('div', 'home-analysis-systems');
     (project.analysisHighlights || []).forEach(function (highlight) {
       const system = element('section', 'home-analysis-system');
       const heading = element('div', 'home-analysis-system-heading');
       heading.append(element('h4', '', highlight.title));
-      heading.append(element('span', 'home-analysis-reference', highlight.reference));
+      if (highlight.sourcePage && project.slideDeck && project.slideDeck.pdfUrl) {
+        const pageUrl = project.slideDeck.pdfUrl + '#page=' + highlight.sourcePage;
+        heading.append(link(highlight.reference, pageUrl, 'home-analysis-reference', true));
+      } else {
+        heading.append(element('span', 'home-analysis-reference', highlight.reference));
+      }
       system.append(heading, tags(highlight.keywords));
       system.append(element('p', 'home-analysis-insight', highlight.insight));
       systems.append(system);
