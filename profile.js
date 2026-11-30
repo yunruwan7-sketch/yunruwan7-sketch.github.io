@@ -15,11 +15,11 @@ window.PORTFOLIO_DATA = {
     },
     {
       "title": "游戏策划 · 编导经历",
-      "text": "巨人网络《名将杀》系统策划实习；另有唯品会编导、央视导演组实习经历。"
+      "text": "巨人网络《名将杀》系统策划实习；\n另有唯品会编导、央视导演组实习经历。"
     },
     {
       "title": "开发引擎 · AIGC工具",
-      "text": "参与多次gamejam，负责玩法系统交互设计与原型验证；同时熟练AIGC创作和Vibecoding。"
+      "text": "参与多次gamejam，负责玩法系统交互设计与原型验证；\n同时熟练AIGC创作和Vibecoding。"
     }
   ],
   "email": "2861127300@qq.com",
