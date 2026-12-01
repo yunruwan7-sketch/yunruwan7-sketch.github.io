@@ -351,7 +351,10 @@ window.PORTFOLIO_DATA = {
       "playLabel": "在线试玩",
       "playInstructions": "建议使用电脑键盘和鼠标游玩。",
       "showDemoOnResume": true,
-      "reelUrl": "",
+      "reelUrl": "./assets/video/train-rescue-gameplay.mp4",
+      "reelTitle": "演示视频",
+      "reelDuration": "10:09",
+      "reelNote": "完整实机录屏，展示配电柜解谜、车厢调查，以及白天和夜晚的三条行动路线。",
       "sourceUrl": "https://github.com/zdz10124-dev/LeihoGamejam2026",
       "downloadUrl": "",
       "gallery": [
