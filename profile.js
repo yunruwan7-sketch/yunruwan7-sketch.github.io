@@ -26,8 +26,8 @@ window.PORTFOLIO_DATA = {
   "phone": "17856820690",
   "githubUrl": "https://github.com/yunruwan7-sketch",
   "itchUrl": "https://manunyeo.itch.io/",
-  "resumePdf": "./assets/resume.pdf?v=551826904960",
-  "resumePreview": "./assets/resume-preview.png?v=c84204caffce",
+  "resumePdf": "./assets/resume.pdf?v=9ebbaef360ee",
+  "resumePreview": "./assets/resume-preview.png?v=fc7039ddf0a1",
   "developmentWorkflow": [
     {
       "title": "玩法与规则",
@@ -327,7 +327,7 @@ window.PORTFOLIO_DATA = {
       "category": "game",
       "status": "可运行 Demo",
       "period": "2026.10—11",
-      "team": "第十届网易雷火 MAKERS 游戏开发大赛",
+      "team": "第十届网易雷火 MAKERS 游戏开发大赛 · 最佳潜力奖（第四名）",
       "engine": "Unity",
       "roleLabel": "我的职责",
       "role": "主策 · 系统与分支设计",
@@ -431,7 +431,7 @@ window.PORTFOLIO_DATA = {
         }
       ],
       "mediaStatus": "available",
-      "eventLabel": "第十届网易雷火 MAKERS 游戏开发大赛"
+      "eventLabel": "第十届网易雷火 MAKERS 游戏开发大赛 · 最佳潜力奖（第四名）"
     },
     {
       "id": "sheep-castle",
