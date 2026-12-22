@@ -32,7 +32,7 @@ progress::-webkit-progress-value{background:#ffd285;border-radius:8px}
 progress::-moz-progress-bar{background:#ffd285}
 #status,#fallback{font-size:clamp(12px,1.45cqw,18px);margin:1% 0 0;width:45%;line-height:1.5}
 #fallback a,#fallback button{text-decoration:underline;text-underline-offset:4px;margin-right:1.2em}
-#rotate{display:none;color:#ddc3a9;font-size:14px;text-align:center}
+#preview{align-self:flex-start;font-size:clamp(12px,1.3cqw,16px);color:#ffdb91;text-decoration:underline;text-underline-offset:4px}#rotate{display:none;color:#ddc3a9;font-size:14px;text-align:center}
 @media(orientation:portrait){#rotate{display:block}main{width:100%}}
 @media(orientation:landscape) and (max-height:550px){main{width:min(100vw,177.777dvh)}nav{position:fixed;right:0;top:0;bottom:0;flex-direction:column;width:max(28px,(100vw - 177.777dvh)/2);padding:0;gap:12px;justify-content:center;z-index:3}nav button{margin:0}nav span{display:none}nav a,nav button{padding:8px 4px;background:#19142796;border-radius:8px}nav a{display:none}}
 </style>
@@ -45,6 +45,7 @@ progress::-moz-progress-bar{background:#ffd285}
   <h1><span>逃离</span>女巫城堡</h1>
   <progress value="0" max="100" aria-label="加载进度"></progress>
   <p id="status" role="status">正在进入城堡…</p>
+  <a id="preview" href="../../#work/sheep-castle/media" target="_blank" rel="noopener" hidden>先看 34 秒实机演示 ↗</a>
   <div id="fallback" hidden><button type="button" onclick="location.reload()">重新加载</button><a href="../../#work/sheep-castle/media">看实机演示</a></div>
  </div>
 </section>
@@ -62,9 +63,11 @@ const canvas=document.getElementById('game'), stage=document.getElementById('sta
 const full=document.getElementById('full'), message=document.getElementById('status'), bar=document.querySelector('progress');
 const loadingScreen=document.getElementById('wait');
 let broken=false;
+const previewLink=document.getElementById('preview');
+setTimeout(()=>{if(!broken&&!loadingScreen.hidden)previewLink.hidden=false;},10000);
 function fail(text) {
  if(broken)return;
- broken=true;
+ broken=true;previewLink.hidden=true;
  loadingScreen.hidden=false;
  bar.hidden=true;
  message.textContent=text;
@@ -87,27 +90,56 @@ async function start(){
  const jobs=[...assets.engine,...assets.castle],total=jobs.reduce((s,v)=>s+v[1],0);
  let received=0, index=0;
  const parts=new Map();
- async function worker(){
-  while(index<jobs.length&&!broken){
-   const [url,size]=jobs[index++];
-   for(let n=0;n<3;n++){
-    const abort=new AbortController();
-    const timer=setTimeout(()=>abort.abort(),45000);
-    try{
-     const response=await fetch(url,{signal:abort.signal,cache:n?'reload':'default'});
-     if(!response.ok)throw Error(url+' '+response.status);
-     const bytes=await response.arrayBuffer();
-     if(bytes.byteLength!==size)throw Error('分段不完整 '+url);
-     parts.set(url,bytes);received+=size;
-     bar.value=received/total*88;
-     message.textContent='正在加载  '+Math.floor(bar.value)+'%';
-     break;
-    }catch(e){if(n===2)throw e;}
-    finally{clearTimeout(timer);}
-   }
-  }
+ let last=-1;
+ function progress(delta){
+  received+=delta;
+  const pct=Math.floor(received*88/total);
+  if(pct===last||broken)return;
+  last=pct;bar.value=pct;
+  message.textContent='正在加载  '+pct+'%';
  }
- await Promise.all(Array.from({length:5},worker));
+ async function download(url,size){
+  const data=new Uint8Array(size);
+  let offset=0,failures=0;
+  while(offset<size){
+   const before=offset;
+   const abort=new AbortController();
+   let timer;
+   const keepAlive=()=>{
+    clearTimeout(timer);
+    timer=setTimeout(()=>abort.abort(),60000);
+   };
+   try{
+    keepAlive();
+    const headers=offset?{Range:'bytes='+offset+'-'}:{};
+    const response=await fetch(url,{signal:abort.signal,headers,cache:offset?'no-store':'force-cache'});
+    if(!response.ok)throw Error(url+' '+response.status);
+    if(response.status===206){
+     const range=response.headers.get('Content-Range')||'';
+     if(!range.startsWith('bytes '+offset+'-')||!range.endsWith('/'+size))throw Error('分段位置错误');
+    }else if(offset){progress(-offset);offset=0;}
+    const stream=response.body.getReader();
+    for(;;){
+     const {done,value}=await stream.read();
+     if(done)break;
+     keepAlive();
+     if(offset+value.byteLength>size)throw Error('分段长度错误');
+     data.set(value,offset);offset+=value.byteLength;progress(value.byteLength);
+    }
+    if(offset!==size)throw Error('分段不完整');
+   }catch(e){
+    abort.abort();
+    if(offset>before)failures=0;
+    if(++failures>=4)throw e;
+    await new Promise(resolve=>setTimeout(resolve,600*failures));
+   }finally{clearTimeout(timer);}
+  }
+  parts.set(url,data);
+ }
+ async function worker(){
+  while(index<jobs.length&&!broken)await download(...jobs[index++]);
+ }
+ await Promise.all(Array.from({length:3},worker));
  message.textContent='正在进入城堡…';
  const urls=[];
  async function loadURL(chunks,type){
