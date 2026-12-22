@@ -1,262 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>逃离女巫城堡</title>
-		<style>
-html, body, #canvas {
-	margin: 0;
-	padding: 0;
-	border: 0;
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#191427">
+<meta name="description" content="《逃离女巫城堡》Unity 3D 网页试玩。躲开女巫的追击，和镜中的倒影一起寻找出路。">
+<title>逃离女巫城堡 · 在线试玩</title>
+<link rel="icon" href="../../assets/work/witch-icon.png">
+<link rel="preload" href="../../assets/work/castle-3d-cover.webp" as="image">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;background:#151122;color:#ffeed0;font:15px/1.6 system-ui,"PingFang SC",sans-serif}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 45% 44%,#3f2d53 0%,transparent 70%);overscroll-behavior:none}
+main{width:min(100%,1440px,calc((100dvh - 64px)*16/9));margin:auto}
+nav{display:flex;align-items:center;gap:16px;height:56px;padding-inline:14px}
+a,button{color:inherit;font:inherit;background:none;border:0;text-decoration:none;cursor:pointer;padding:6px 0}
+nav a,nav button{display:inline-flex;align-items:center;gap:7px;font-size:14px}
+nav button{margin-left:auto}
+a:hover,button:hover{color:#ffcc74}
+svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#151122;box-shadow:0 15px 70px #07051280}
+#stage:fullscreen,#stage:-webkit-full-screen{width:100vw;height:100vh}
+canvas{display:block;width:100%;height:100%;outline:0;touch-action:none}
+#wait{position:absolute;inset:0;background:linear-gradient(90deg,#130e25ed,rgba(30,19,40,.3) 47%,transparent 73%),url('../../assets/work/castle-3d-cover.webp') center/cover;display:flex;flex-direction:column;justify-content:center;padding-left:7%;container-type:inline-size}
+h1{font:700 clamp(23px,5cqw,72px)/1.3 "Songti SC","STSong",serif;letter-spacing:.09em;margin:0 0 4%;text-shadow:0 4px 18px #141023}
+h1 span{display:block;color:#ffd285;font-size:.67em;letter-spacing:.24em;margin-bottom:.15em}
+progress{appearance:none;width:32%;border:0;overflow:hidden;height:5px;border-radius:8px;background:#fff2d838;color:#ffd285}
+progress::-webkit-progress-bar{background:transparent}
+progress::-webkit-progress-value{background:#ffd285;border-radius:8px}
+progress::-moz-progress-bar{background:#ffd285}
+#status,#fallback{font-size:clamp(12px,1.45cqw,18px);margin:1% 0 0;width:45%;line-height:1.5}
+#fallback a,#fallback button{text-decoration:underline;text-underline-offset:4px;margin-right:1.2em}
+#rotate{display:none;color:#ddc3a9;font-size:14px;text-align:center}
+@media(orientation:portrait){#rotate{display:block}main{width:100%}}
+@media(orientation:landscape) and (max-height:550px){main{width:min(100vw,177.777dvh)}nav{position:fixed;right:0;top:0;bottom:0;flex-direction:column;width:max(28px,(100vw - 177.777dvh)/2);padding:0;gap:12px;justify-content:center;z-index:3}nav button{margin:0}nav span{display:none}nav a,nav button{padding:8px 4px;background:#19142796;border-radius:8px}nav a{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="stage" aria-label="逃离女巫城堡">
+ <canvas width="1280" height="720" id="game" tabindex="0" aria-label="游戏画面。左右键换道，空格跳跃，下键收身，Shift 滑铲。"></canvas>
+ <div id="wait">
+  <h1><span>逃离</span>女巫城堡</h1>
+  <progress value="0" max="100" aria-label="加载进度"></progress>
+  <p id="status" role="status">正在进入城堡…</p>
+  <div id="fallback" hidden><button type="button" onclick="location.reload()">重新加载</button><a href="../../#work/sheep-castle/media">看实机演示</a></div>
+ </div>
+</section>
+<nav aria-label="游戏操作">
+ <a href="../../#work/sheep-castle/overview"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg><span>返回作品集</span></a>
+ <button id="full" aria-label="全屏" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg><span>全屏</span></button>
+</nav>
+<p id="rotate">横过手机，画面会更大</p>
+</main>
+<script src="Build/b23dd96997961653e2825455633aac82.loader.js"></script>
+<script>
+'use strict';
+const assets={"castle":[["Build/castle-00-cccf6f86b99ba8.bin",2097152],["Build/castle-01-c4dc130eb6907b.bin",2097152],["Build/castle-02-2d64d2d67cffe5.bin",2097152],["Build/castle-03-6bcad33e9456de.bin",2097152],["Build/castle-04-dff587b75f0fef.bin",2097152],["Build/castle-05-02cef5e846039c.bin",2097152],["Build/castle-06-2af9cca529325e.bin",2097152],["Build/castle-07-3f589e1bc875c6.bin",2097152],["Build/castle-08-8b4f2162d5f271.bin",2097152],["Build/castle-09-bd35d28d971756.bin",2097152],["Build/castle-10-f0f424ae0fed51.bin",2097152],["Build/castle-11-08ca9b5c7ac984.bin",2097152],["Build/castle-12-4ebba1a62259c5.bin",2097152],["Build/castle-13-4c93e25ac91221.bin",2097152],["Build/castle-14-d0e7cc97c2e293.bin",2097152],["Build/castle-15-2f012b90e32fee.bin",2097152],["Build/castle-16-77439fd0e86de5.bin",2097152],["Build/castle-17-7396d0ef4853ba.bin",2097152],["Build/castle-18-3931f2c2ab1bd1.bin",2097152],["Build/castle-19-a964b315c748e3.bin",2097152],["Build/castle-20-50af83848b15c9.bin",2097152],["Build/castle-21-eaa9ab1c3d3dc1.bin",2097152],["Build/castle-22-07f40f151021ef.bin",553593]],"engine":[["Build/engine-00-964b47dda08454.bin",2097152],["Build/engine-01-0fd2191a5c3ffc.bin",2097152],["Build/engine-02-4ebadb4af94b08.bin",348193]],"framework":"Build/7ba35f7e076ddeed2111b3cb36982099.framework.js.unityweb"};
+const canvas=document.getElementById('game'), stage=document.getElementById('stage');
+const full=document.getElementById('full'), message=document.getElementById('status'), bar=document.querySelector('progress');
+const loadingScreen=document.getElementById('wait');
+let broken=false;
+function fail(text) {
+ if(broken)return;
+ broken=true;
+ loadingScreen.hidden=false;
+ bar.hidden=true;
+ message.textContent=text;
+ document.getElementById('fallback').hidden=false;
 }
-
-body {
-	color: white;
-	background-color: black;
-	overflow: hidden;
-	touch-action: none;
+full.hidden=!(stage.requestFullscreen || stage.webkitRequestFullscreen);
+full.onclick=async()=>{
+ try{await(stage.requestFullscreen||stage.webkitRequestFullscreen).call(stage);canvas.focus({preventScroll:true});}
+ catch{full.hidden=true;}
+};
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+window.addEventListener('keydown',e=>{
+ if(document.activeElement===canvas && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();
+});
+async function start(){
+ if(!window.WebAssembly || !window.WebGL2RenderingContext){
+  fail('浏览器不支持 3D 试玩，请使用新版浏览器。');return;
+ }
+ if(typeof createUnityInstance!=='function')throw Error('启动文件未载入');
+ const jobs=[...assets.engine,...assets.castle],total=jobs.reduce((s,v)=>s+v[1],0);
+ let received=0, index=0;
+ const parts=new Map();
+ async function worker(){
+  while(index<jobs.length&&!broken){
+   const [url,size]=jobs[index++];
+   for(let n=0;n<3;n++){
+    const abort=new AbortController();
+    const timer=setTimeout(()=>abort.abort(),45000);
+    try{
+     const response=await fetch(url,{signal:abort.signal,cache:n?'reload':'default'});
+     if(!response.ok)throw Error(url+' '+response.status);
+     const bytes=await response.arrayBuffer();
+     if(bytes.byteLength!==size)throw Error('分段不完整 '+url);
+     parts.set(url,bytes);received+=size;
+     bar.value=received/total*88;
+     message.textContent='正在加载  '+Math.floor(bar.value)+'%';
+     break;
+    }catch(e){if(n===2)throw e;}
+    finally{clearTimeout(timer);}
+   }
+  }
+ }
+ await Promise.all(Array.from({length:5},worker));
+ message.textContent='正在进入城堡…';
+ const urls=[];
+ async function loadURL(chunks,type){
+  const blob=new Blob(chunks.map(([path])=>parts.get(path)));
+  const data=window.DecompressionStream?await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob():blob;
+  const url=URL.createObjectURL(new Blob([data],{type}));urls.push(url);return url;
+ }
+ try{
+  const [dataUrl,codeUrl]=await Promise.all([loadURL(assets.castle,'application/octet-stream'),loadURL(assets.engine,'application/wasm')]);
+  parts.clear();
+  await createUnityInstance(canvas,{dataUrl,codeUrl,frameworkUrl:assets.framework,streamingAssetsUrl:'StreamingAssets',
+   companyName:'Cloud Lamb',productName:'逃离女巫城堡',productVersion:'0.9.24',
+   devicePixelRatio:Math.min(1.5,devicePixelRatio||1,1920/Math.max(canvas.clientWidth,1)),
+   showBanner:(text,kind)=>{if(kind==='error'){console.error(text);fail('游戏未能启动，请检查浏览器的图形加速设置。');}else console.warn(text);}
+  },v=>{bar.value=88+12*v;});
+  if(!broken){loadingScreen.hidden=true;canvas.focus({preventScroll:true});}
+ }finally{urls.forEach(url=>URL.revokeObjectURL(url));}
 }
-
-#canvas {
-	display: block;
-}
-
-#canvas:focus {
-	outline: none;
-}
-
-#status, #status-splash, #status-text { position: absolute; bottom: 6%; font: 15px/1.5 system-ui, sans-serif; }
-
-#status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
-
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
-
-#status {
-	background-color: #242424;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	visibility: hidden;
-}
-
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
-}
-
-#status-splash.show-image--false {
-	display: none;
-}
-
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
-}
-
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
-}
-
-#status-progress, #status-notice {
-	display: none;
-}
-
-#status-text { position: absolute; bottom: 6%; font: 15px/1.5 system-ui, sans-serif; }
-
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
-}
-
-#status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
-}
-		</style>
-		<meta name='description' content='逃离女巫城堡 · 网页试玩'>
-	</head>
-	<body>
-		<canvas id="canvas">
-			请使用支持网页游戏的现代浏览器。
-		</canvas>
-
-		<noscript>
-			请启用浏览器的 JavaScript 以运行游戏。
-		</noscript>
-
-		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-            <div id="status-text" aria-live="polite">正在载入游戏…</div>
-			<div id="status-notice"></div>
-		</div>
-
-		<script src="index.js"></script>
-		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":146227124,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const GODOT_THREADS_ENABLED = false;
-let reportEngineProgress = function () {};
-const engine = new Engine({ ...GODOT_CONFIG, onProgress: (current, total) => reportEngineProgress(current, total) });
-
-(function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
-
-	let initializing = true;
-	let statusMode = '';
-
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
-	}
-
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
-	}
-
-	function displayFailureNotice(err) {
-        console.error(err);
-        document.getElementById('status-text').textContent = '';
-        setStatusNotice('游戏暂时未能载入，请刷新重试，或使用 Chrome / Edge 浏览器。');
-        setStatusMode('notice');
-        initializing = false;
-    }
-
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
-
-	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
-		}
-	} else {
-		setStatusMode('progress');
-
-        const PACK_CHUNKS = [{"file":"index.pck.db68ad1ec151.part1.bin","offset":0,"bytes":36556781,"sha256":"e4243ee7db74ab69e1fc91fd32e1b67ba1aa0542b2f8e9262ebdc4d35a9f1f41"},{"file":"index.pck.db68ad1ec151.part2.bin","offset":36556781,"bytes":36556781,"sha256":"05005d3135bffbce59a623b469f2eba581ffd917504583e83018ef4f802ff1cc"},{"file":"index.pck.db68ad1ec151.part3.bin","offset":73113562,"bytes":36556781,"sha256":"ad16886c3184fa6d6a615194f1963a9334e85444188384902fe719cfbbcf0478"},{"file":"index.pck.db68ad1ec151.part4.bin","offset":109670343,"bytes":36556781,"sha256":"824fa12b97e5e1b3ea51b737aee2f030f9adc009f2e9a8e2ddac1f6576243f3a"}];
-        const PACK_BYTES = 146227124;
-        const WASM_BYTES = 39514754;
-        let packLoaded = 0;
-        let wasmLoaded = 0;
-        const loadingText = document.getElementById('status-text');
-
-        function updateProgress() {
-            statusProgress.max = PACK_BYTES + WASM_BYTES;
-            statusProgress.value = packLoaded + wasmLoaded;
-            const percent = Math.min(100, Math.floor(100 * statusProgress.value / statusProgress.max));
-            loadingText.textContent = percent === 100 ? '正在启动游戏…' : `正在载入游戏… ${percent}%`;
-        }
-
-        async function downloadPack() {
-            const pack = new Uint8Array(PACK_BYTES);
-            await Promise.all(PACK_CHUNKS.map(async (chunk) => {
-                const response = await fetch(chunk.file);
-                if (!response.ok) throw new Error('游戏载入失败，请刷新页面重试。');
-                let received = 0;
-                function append(bytes) {
-                    if (received + bytes.byteLength > chunk.bytes) throw new Error('游戏文件不完整，请刷新页面重试。');
-                    pack.set(bytes, chunk.offset + received);
-                    received += bytes.byteLength;
-                    packLoaded += bytes.byteLength;
-                    updateProgress();
-                }
-                if (response.body && response.body.getReader) {
-                    const reader = response.body.getReader();
-                    for (;;) {
-                        const result = await reader.read();
-                        if (result.done) break;
-                        append(result.value);
-                    }
-                } else {
-                    append(new Uint8Array(await response.arrayBuffer()));
-                }
-                if (received !== chunk.bytes) throw new Error('游戏文件不完整，请刷新页面重试。');
-            }));
-            return pack.buffer;
-        }
-
-        reportEngineProgress = function (current) {
-            wasmLoaded = Math.min(WASM_BYTES, current);
-            updateProgress();
-        };
-        updateProgress();
-        Promise.all([
-            engine.init(GODOT_CONFIG.executable),
-            downloadPack().then((buffer) => engine.preloadFile(buffer, 'index.pck')),
-        ]).then(() => engine.start({
-            args: ['--main-pack', 'index.pck'].concat(GODOT_CONFIG.args || []),
-        })).then(() => {
-            setStatusMode('hidden');
-        }, displayFailureNotice);
-
-	}
-}());
-		</script>
-	</body>
+start().catch(e=>{console.error(e);fail('加载失败，请检查网络后再试。');});
+</script>
+</body>
 </html>

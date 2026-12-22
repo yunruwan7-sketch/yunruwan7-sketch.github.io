@@ -32,7 +32,7 @@ window.PORTFOLIO_DATA = {
     {
       "title": "玩法与规则",
       "description": "定义核心循环、操作条件、状态分支与异常处理。",
-      "evidence": "《逃离女巫城堡》 · 26页策划案"
+      "evidence": "《逃离女巫城堡》 · 镜中机关与房间回访"
     },
     {
       "title": "配置与数值",
@@ -438,100 +438,120 @@ window.PORTFOLIO_DATA = {
       "title": "《逃离女巫城堡》",
       "shortTitle": "《逃离女巫城堡》",
       "category": "game",
-      "status": "可试玩 Demo",
-      "period": "2026.11",
-      "team": "thatgamejam · thatgamecompany",
-      "engine": "Godot",
+      "status": "3D 网页试玩",
+      "period": "2026.11—12",
+      "team": "thatgamejam（初版）",
+      "engine": "Unity",
       "roleLabel": "我的职责",
-      "role": "主策 · 关卡与原型验证",
+      "role": "主策 · 关卡设计与 3D 原型制作",
       "contributionTitle": "我的职责",
-      "summary": "玩家操控小羊跳跃、滑铲，躲过沿途的机关，再利用镜中倒转的重力重返旧关，拿到钥匙逃出女巫城堡。",
-      "coreDesign": "在镜中世界对调跳跃键与滑铲键，让玩家遇到熟悉的障碍时重新判断操作。",
+      "summary": "卧室的楼梯门上了锁，钥匙却在厨房的魔镜里。小羊得躲开女巫的追击，和自己的倒影一起踩开机关。",
+      "coreDesign": "进镜后只对调上下键，画面保持正向，玩家还能看清前方的障碍。遇到两块必须同时踩下的踏板时，刚才走过的路线就派上了用场。倒影会重走一遍，玩家就能改道去踩另一块。",
       "contributions": [
-        "用 Figma 逐关画原型，结合 ChatGPT 梳理通关条件。",
-        "在 Godot 中用 Codex 做 Vibe Coding，验证获得反重力后能否回访取钥、开启新路。"
+        "设计城堡里八个房间的路线、机关和回访条件，用分格漫画在卧室门口交代钥匙的下落。",
+        "用 Unity 搭建三条跑道，借助 Codex 编写镜头切换逻辑。女巫出手时切到正面，肖像翻廊起跳时切到侧面，落回平地后恢复跟拍。"
       ],
       "validation": [
-        "围绕空间冲刺节奏、镜中操作引导与慢动作连贯性持续迭代；已提供中英文网页试玩。"
+        "从新存档跑通厨房、卧室和镜中厨房，检查玩家在岔路停下、回到地图、失败重试后，能否继续找到魔镜。"
       ],
       "tags": [
-        "能力与回访",
-        "分支关卡",
-        "交互判定"
+        "三线跑酷",
+        "房间回访",
+        "镜像解谜"
       ],
       "playUrl": "./play/witch-castle/",
-      "playLabel": "立即试玩",
-      "playInstructions": "在浏览器中直接加载游戏，支持全屏；建议使用电脑键盘，设置中可切换中英文。",
-      "reelUrl": "./assets/video/sheep-castle-jump-clip.mp4",
+      "playLabel": "在线试玩",
+      "playInstructions": "← → 换道或选路，空格跳跃，↓ 收身，Shift 滑铲。入镜后跳跃与收身互换。",
+      "reelUrl": "./assets/video/castle-3d.mp4",
       "sourceUrl": "",
       "downloadUrl": "",
       "gallery": [
         {
-          "src": "./assets/work/sheep-castle-menu.png",
-          "alt": "逃离女巫城堡中文主界面",
-          "caption": "中文主界面 · 原生运行截图",
+          "src": "./assets/work/castle-3d-chase.webp",
+          "alt": "女巫向其中两条跑道发射火球，小羊从空出的左侧闪过",
+          "caption": "女巫连射时，正面的镜头让人看清火球落在哪两条路上。",
           "type": "screenshot"
         },
         {
-          "src": "./assets/work/sheep-castle-mirror-jump.png",
-          "alt": "镜中重力倒转时小羊向下跳跃的操作教学",
-          "caption": "镜中重力倒转与操作引导 · 实际运行截图",
+          "src": "./assets/work/castle-3d-fork.webp",
+          "alt": "厨房的岔路口停下等待玩家选择左侧或右侧",
+          "caption": "到岔路口再决定方向，选好路线才继续跑。",
           "type": "screenshot"
         },
         {
-          "src": "./assets/work/sheep-castle-spatial-dash.png",
-          "alt": "小羊穿过空间冲刺的入口与转折点圆环",
-          "caption": "空间冲刺的入口与转折点反馈 · 实际运行截图",
+          "src": "./assets/work/castle-3d-comic.webp",
+          "alt": "卧室里上锁的楼梯门和指向厨房魔镜的分格漫画",
+          "caption": "卧室的门锁住了，钥匙却在厨房的魔镜里。",
+          "type": "screenshot"
+        },
+        {
+          "src": "./assets/work/castle-3d-map.webp",
+          "alt": "城堡横切面上，卧室和厨房亮着，其余房间还带锁",
+          "caption": "点亮的房间可以回访。先让小羊跑到厨房，再点一次进门。",
+          "type": "screenshot"
+        },
+        {
+          "src": "./assets/work/castle-3d-mirror.webp",
+          "alt": "小羊站在镜中厨房的蓝色跑道上",
+          "caption": "镜中厨房保持画面正向。按 ↓ 跳跃，按 ↑ 收身。",
+          "type": "screenshot"
+        },
+        {
+          "src": "./assets/work/castle-3d-stairs.webp",
+          "alt": "小羊从肖像翻廊的低台跳向高处的画框",
+          "caption": "肖像翻廊的踏板会触发连跳，侧面能看清落脚点。",
           "type": "screenshot"
         }
       ],
-      "coverImage": "./assets/work/sheep-castle-cover.png",
+      "coverImage": "./assets/work/castle-3d-cover.webp",
       "documentUrl": "https://ncntqap2jt5p.feishu.cn/wiki/AImPwuku9iPOtSkJoNKcKGlQnwh",
-      "documentLabel": "打开策划原文",
+      "documentLabel": "查看原型策划案",
       "originalFileUrl": "https://ncntqap2jt5p.feishu.cn/wiki/XZN2w4Rf2iVpajkxvoUcklZRnbg?from=from_copylink",
-      "originalFileLabel": "项目资料库",
+      "originalFileLabel": "原型期资料库",
       "resources": [
         {
+          "id": "castle-3d-design",
+          "title": "3D 版关卡设计 · 为什么还要跑回厨房",
+          "group": "策划",
+          "kind": "document",
+          "url": "./play/witch-castle/design.html"
+        },
+        {
           "id": "design",
-          "title": "小羊解密+跑酷策划案",
+          "title": "原型期 · 跑酷与解谜策划案",
           "group": "策划",
           "kind": "document",
           "url": "https://ncntqap2jt5p.feishu.cn/wiki/AImPwuku9iPOtSkJoNKcKGlQnwh"
         },
         {
           "id": "art-requirements",
-          "title": "小羊解密+跑酷美术需求",
+          "title": "原型期 · 美术需求",
           "group": "美术",
           "kind": "document",
           "url": "https://ncntqap2jt5p.feishu.cn/wiki/EW4MwzqXAi3s4wkMGWmcBJDonec"
         },
         {
           "id": "audio-requirements",
-          "title": "音频需求",
+          "title": "原型期 · 音频需求",
           "group": "音频",
           "kind": "document",
           "url": "https://ncntqap2jt5p.feishu.cn/wiki/Z34kw0JJPi5CZUknRX4chOB2ntg?from=from_parent_mindnote"
-        },
-        {
-          "id": "guide",
-          "title": "小羊城堡逃脱全收集全结局攻略",
-          "group": "策划",
-          "kind": "document",
-          "url": "https://ncntqap2jt5p.feishu.cn/wiki/XmG6wpHjFiij7fk3YbKctxPGnRc"
         }
       ],
       "mediaStatus": "available",
       "coverPending": false,
-      "eventLabel": "thatgamejam · thatgamecompany",
-      "eventBackground": "在 thatgamejam 的两周创作期内完成原型。",
+      "eventLabel": "thatgamejam · 3D 版",
+      "eventBackground": "初版由团队在两周的 thatgamejam 期间完成。之后我沿用原画和故事，为 3D 版重做了跑道、追逐和镜中机关。",
       "eventSourceUrl": "https://thatgamecompany.com/thatgamecompany-launches-thatgamejam-a-new-game-jam-focused-on-creativity-and-emotion/",
-      "coverAlt": "逃离女巫城堡主界面使用的原始封面画面",
-      "coverCaption": "游戏封面原画",
-      "reelTitle": "操作演示片段",
-      "reelActionLabel": "观看操作片段",
-      "reelDuration": "00:03 · 无音轨",
-      "reelNote": "普通重力与镜中重力下的跳跃片段，完整体验可点击“立即试玩”。",
-      "videoPoster": "./assets/work/sheep-castle-mirror-jump.png"
+      "coverAlt": "小羊冲向透出金色灯光的门，女巫的影子落在身后",
+      "coverCaption": "《逃离女巫城堡》主界面原画",
+      "reelTitle": "实机演示",
+      "reelActionLabel": "观看实机演示",
+      "reelDuration": "00:34",
+      "reelNote": "在卧室躲开女巫的连射，沿岔路捡起信件。最后一段是肖像翻廊，镜头随小羊起跳转到侧面。",
+      "videoPoster": "./assets/work/castle-3d-chase.webp",
+      "designGoal": "跑酷时，玩家习惯一直往前。于是我把楼梯门和钥匙放在两个房间。第一次经过厨房时，玩家也许只瞥了魔镜一眼。到了卧室，看到漫画里那把钥匙，他们还能想起那面镜子吗？",
+      "showDemoOnResume": true
     },
     {
       "id": "sanhuan-analysis",

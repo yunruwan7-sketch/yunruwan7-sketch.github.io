@@ -1,0 +1,67 @@
+逃离女巫城堡
+音乐与音效
+
+过场拟语　Assets/Resources/Story/Voices
+
+女巫与狼　用滑音、晶亮的泛音和轻短的气流声合成五段拟声。女巫的声音上扬或骤停。狼第二次发出呼唤时，尾音压低。没有使用语言音节、人声录音或语音模型。
+
+小羊　取自下列 Eviatar Bach 的 CC0 羊叫录音。按情绪和动作剪辑九段过场叫声和三段跑酷叫声，分别调整音高、气息和回响。
+
+咬断麻绳的短音效由摩擦噪声和绷紧的纤维断开、回弹的声音合成。
+
+本版音乐
+
+八段房间音乐和五段过场音乐专为本版创作。房间音乐由三个乐段组成，末尾的余音接回开头。小提琴与大提琴拨弦跟着小羊的脚步，单簧管与长笛轮流奏出主题。镜中的旋律有马林巴琴应答。追逐时，女巫的脚步、低鼓和施法声单独播放。
+
+房间音乐　Assets/Resources/Audio
+Kitchen　炼药厨房　　　　135 拍／分
+M02　　 镜中厨房　　　　143 拍／分
+M03　　 女巫卧室　　　　122 拍／分
+M04　　 肖像翻廊　　　　151 拍／分
+M05　　 被封住的暗室　　130 拍／分
+M06　　 收藏陈列室　　　142 拍／分
+M07　　 镜中陈列室　　　146 拍／分
+M08　　 城堡大厅及城堡外　155 拍／分
+
+过场音乐　Assets/Resources/Story/Sounds
+C01　挣脱、初到卧室、镜子里的人
+C02　林间的陷阱、卧室楼梯门、两串脚印
+C03　正门后的狼、狼影追上了你
+C04　师父的信、窗外的风
+C05　一起回家
+
+乐器录音及许可
+
+VS Chamber Orchestra Community Edition
+录音　Sam Gossner、Simon Dalzell
+采样剪辑　Elan Hickler / Soundemote
+https://github.com/sgossner/VSCO-2-CE
+https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE
+
+使用弦乐、圆号、木管、竖琴、马林巴琴、钟琴、木块、手鼓、沙锤、军鼓、大鼓和吊镲等单音采样。对采样做了剪辑、移调、均衡和空间混音。
+
+动作与互动音效
+
+42 个音效由波形、共振、滤波噪声和泛音合成。包括蹄声、落地、跳跃、收身、飞弹、木门、魔镜、心跳和拾星。
+
+小羊的叫声
+
+Sheep bleat　Eviatar Bach
+2011 年 10 月 9 日录于加拿大不列颠哥伦比亚省阿伯茨福德 Maan Farms。
+https://commons.wikimedia.org/wiki/File:Sheep_bleat.ogg
+https://upload.wikimedia.org/wikipedia/commons/2/28/Sheep_bleat.ogg
+
+从同一段实录剪出三种短叫声，调整音高曲线、响度、频段与尾音，分别用于好奇、开心和受伤。
+
+以上乐器与羊叫录音采用 CC0 1.0 Universal 公众领域贡献声明。
+https://creativecommons.org/publicdomain/zero/1.0/
+
+原作音乐资料
+
+旧版 Godot 原作使用过 Kevin MacLeod 的两段录音。本版房间及过场音乐已全部更换，下面保留原作的出处记录。
+“Sneaky Snitch” by Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100772
+“Scheming Weasel (faster version)” by Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100085
+原版采用 Creative Commons Attribution 4.0 International（CC BY 4.0）许可。许可全文见 cc-by-4.0.txt。
+https://creativecommons.org/licenses/by/4.0/

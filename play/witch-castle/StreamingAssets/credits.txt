@@ -1,0 +1,19 @@
+逃离女巫城堡
+
+Godot 原作团队
+程序　Shan Xueming
+策划　Xiao Wan
+编剧　Xiao Yu
+美术　77、木魚__CSY
+
+原作素材与 3D 改编
+本版沿用 Godot 原作的场景、部分剧情插画和道具。故事改编自《狼和七只小山羊》。
+
+配乐与音效
+女巫和狼的拟声由气流声、滑音与水晶泛音合成。跑酷、施法和互动音效由脚本合成。小羊的声音由羊叫实录剪辑与调音而成。
+本版为八个房间和过场漫画重新编曲、配器。乐器录音来自 Sam Gossner 和 Simon Dalzell 的 VS Chamber Orchestra Community Edition。小羊的叫声取自 Eviatar Bach 的录音 Sheep bleat。录音使用 CC0 1.0。各场景用曲、音效制作和素材出处见 music_credits.txt。
+
+字体
+标题和对白使用 CastleBlack，改自小赖字体 Xiaolai 3.126，略微加粗笔画。
+内文使用 CastleMedium，改自霞鹜文楷 LXGW WenKai Medium 1.530。
+两款字体均经过字符筛选和基线调整，已重新命名。版权与 SIL Open Font License 1.1 许可全文见 OFL-Fonts.txt。

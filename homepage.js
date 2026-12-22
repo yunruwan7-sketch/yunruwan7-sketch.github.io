@@ -126,7 +126,7 @@
     },
     'sheep-castle': {
       className: 'home-game-sheep',
-      label: '跑酷解谜'
+      label: '3D 跑酷解谜'
     }
   };
 

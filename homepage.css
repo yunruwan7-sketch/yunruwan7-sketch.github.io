@@ -64,7 +64,7 @@
 .home-game-oasis .home-image { background: #f3f0e8; }
 .home-game-band .home-image { background: #f3f0e8; }
 .home-game-train .home-image { padding: 12px 0; background: #332e2b; }
-.home-game-sheep .home-image { background: #f3f0e8; padding: 5px 0; }
+.home-game-sheep .home-image { object-fit: cover; }
 .home-game-copy { flex: 1; display: flex; flex-direction: column; padding: 21px 22px 23px; }
 .home-game-type { color: #956142; font-size: 11px; font-weight: 650; }
 .home-game-title { margin-top: 8px !important; font-size: 23px; line-height: 1.4; font-weight: 730; letter-spacing: -.04em; }
