@@ -197,11 +197,9 @@
       oldVideo.load();
     }
     host.replaceChildren();
-    const info = games.catalogue[project.id];
-    const poster = info.poster ? './assets/work/' + info.poster : games.art(project);
     const source = safeUrl(project.reelUrl);
     const external = safeUrl(project.reelPageUrl);
-    const label = external ? '在 TapTap 观看演示' : '实机演示';
+    const label = external ? '在 TapTap 观看' : '实机演示';
     const frame = node('div', 'reel-frame');
     const cover = external ? link('', external, 'reel-cover') : control('播放实机演示', 'reel-cover');
     cover.setAttribute('aria-label', (external ? label : '播放实机演示') + ' · ' + project.title + ' ' + project.reelDuration);
@@ -209,9 +207,9 @@
     playIcon.append(games.icon('play'));
     const reelLabel = node('strong', 'reel-label', label);
     if (external) reelLabel.append(games.icon('out'));
-    const heroImage = picture(poster, '');
-    heroImage.fetchPriority = 'high';
-    cover.append(heroImage, playIcon, reelLabel, node('span', 'reel-runtime', project.reelDuration));
+    const watch = node('span', 'reel-watch');
+    watch.append(playIcon, reelLabel, node('span', 'reel-runtime', project.reelDuration));
+    cover.append(games.artwork(project, 'mural', true), watch);
     frame.append(cover);
 
     // Attach the movie only on demand. Opening a project should never fetch a 28 MB recording.
@@ -222,7 +220,7 @@
       video.controls = true;
       video.hidden = true;
       video.preload = 'none';
-      video.poster = poster;
+      video.poster = games.art(project);
       video.setAttribute('aria-label', project.title + '实机演示');
       const error = node('p', 'reel-error');
       error.hidden = true;
@@ -241,12 +239,17 @@
     track.setAttribute('aria-label', '选择演示或截图');
     const readout = node('p', 'reel-caption');
     readout.setAttribute('aria-live', 'polite');
-    const count = shots.length + 1;
+    // Sharing one grid cell keeps the next section fixed when a caption wraps.
+    const overview = external ? '在 TapTap 作品页选择「实机画面」观看。'
+      : project.reelNote || games.catalogue[project.id].reelNote || '';
+    const captions = [overview, ...shots.map(shot => shot.caption || shot.alt)].map(text => node('span', '', text));
+    readout.append(...captions);
+    const count = captions.length;
     let current = 0;
     const thumbs = [null, ...shots].map((item, i) => {
       const thumb = control(i ? '查看截图 · ' + item.alt : label, i ? 'reel-thumb game-screenshot-button' : 'reel-thumb');
       if (i) thumb.title = item.caption || item.alt;
-      thumb.append(picture(i ? games.thumbnail(item.src) : poster, ''));
+      thumb.append(i ? picture(games.thumbnail(item.src), '') : games.artwork(project, 'film-thumb'));
       if (!i) thumb.append(games.icon('play'));
       thumb.addEventListener('click', () => {
         if (i === 0 && current === 0) {
@@ -267,13 +270,14 @@
       cover.hidden = !!current || !!(video && !video.hidden);
       still.hidden = !current;
       frame.classList.toggle('show-still', !!current);
+      host.classList.toggle('framed', cover.hidden);
+      captions.forEach((caption, i) => caption.setAttribute('aria-hidden', String(i !== current)));
       const item = shots[current - 1];
       if (item) {
         photo.src = item.src;
         photo.alt = item.alt;
         still.setAttribute('aria-label', '放大 · ' + item.alt);
       }
-      readout.textContent = item ? item.caption || item.alt : external ? '在 TapTap 作品页选择「实机画面」观看。' : project.reelNote || '';
       thumbs.forEach((thumb, i) => {
         thumb.setAttribute('aria-pressed', String(i === current));
         thumb.tabIndex = i === current ? 0 : -1;
@@ -288,6 +292,7 @@
       if (!video.hasAttribute('src')) video.src = source;
       cover.hidden = true;
       video.hidden = false;
+      host.classList.add('framed');
       video.focus({ preventScroll: true });
       video.play().catch(() => { /* Native controls remain available if playback needs a gesture. */ });
     }
@@ -302,7 +307,15 @@
       select(keys[event.key]);
       thumbs[current].focus({ preventScroll: true });
     });
-    host.append(frame, track, readout);
+    const strip = node('div', 'reel-strip');
+    const step = delta => {
+      const button = control(delta < 0 ? '上一幅画面' : '下一幅画面', 'reel-step');
+      button.append(games.icon(delta < 0 ? 'left' : 'right'));
+      button.addEventListener('click', () => select(current + delta));
+      return button;
+    };
+    strip.append(step(-1), track, step(1));
+    host.append(frame, strip, readout);
     select(0);
     return { play, select, pause: () => video?.pause() };
   }
@@ -333,7 +346,7 @@
       const card = link('', gameHref(other), 'more-game');
       const title = node('span', '', games.name(other));
       title.append(games.icon('arrow'));
-      card.append(picture(games.art(other), '', true), title);
+      card.append(games.artwork(other, 'more-cover'), title);
       list.append(card);
     }
     related.replaceChildren(header, list);
@@ -382,9 +395,8 @@
     const shots = games.stills(project).filter(shot => safeUrl(shot.src));
     document.title = project.title + ' · ' + data.name + '的作品集';
     $('#project-page').dataset.game = project.id;
-    $('#project-page').style.setProperty('--cover', 'url("' + games.art(project) + '")');
     renderGameNav(project);
-    $('#project-kicker').replaceChildren(node('span', '', info.genre), node('span', '', project.engine));
+    $('#project-kicker').replaceChildren(games.icon(info.emblem), node('span', '', info.genre), node('span', '', project.engine));
     setText('#project-title', games.name(project));
     setText('#project-summary', info.synopsis || project.summary);
     const meta = $('#project-meta');
@@ -392,7 +404,9 @@
     function fact(icon, label, value) {
       const key = node('dt', '', label);
       key.prepend(games.icon(icon));
-      meta.append(key, node('dd', '', value));
+      const item = node('div', 'game-credit');
+      item.append(key, node('dd', '', value));
+      meta.append(item);
     }
     fact('role', '我的角色', project.role);
     fact('time', project.eventPeriod ? '赛事时间' : '项目时间', project.eventPeriod || project.period);
@@ -479,7 +493,7 @@
         card.setAttribute('aria-label', '打开' + (folder ? '文件夹' : '文档') + ' · ' + resource.title);
         const caption = node('span', 'paper-name');
         caption.append(node('small', '', groupLabel(resource.group) + (folder ? ' · 文件夹' : '')), node('strong', '', resource.title));
-        if (resource.description) caption.append(node('span', 'paper-hint', resource.description));
+        if (resource.description && !/^原文修改于/.test(resource.description)) caption.append(node('span', 'paper-hint', resource.description));
         card.append(games.icon(folder ? 'folder' : 'file'), caption, games.icon('out'));
         item.append(card);
         results.append(item);

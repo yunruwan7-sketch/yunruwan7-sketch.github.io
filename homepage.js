@@ -72,7 +72,7 @@
       if (!project || !project.coverImage) return;
       const item = link('', '#work/' + id + '/overview', 'home-showcase-item home-showcase-' + id);
       item.setAttribute('aria-label', '查看' + project.title);
-      item.append(image(games.art(project), '', 'home-showcase-image', true));
+      item.append(image(id === 'band-rhythm' ? project.gallery[0].src : games.art(project), '', 'home-showcase-image', true));
       const label = element('span', 'home-showcase-label');
       label.append(element('span', 'home-showcase-number', '0' + (index + 1)), element('strong', '', project.title));
       item.append(label);
@@ -104,7 +104,7 @@
     card.dataset.project = project.id;
     const detail = '#work/' + project.id + '/overview';
     const art = element('div', 'shelf-art');
-    art.append(image(games.art(project), '', 'shelf-cover'));
+    art.append(games.artwork(project, 'shelf-cover'));
     if (info.award) {
       const award = element('span', 'shelf-award', info.award);
       award.prepend(games.icon('trophy'));
@@ -123,7 +123,9 @@
     art.append(watch);
     const copy = element('div', 'shelf-copy');
     const eyebrow = element('p', 'shelf-kicker');
-    eyebrow.append(element('span', '', info.genre), element('span', '', project.period));
+    const genre = element('span', '', info.genre);
+    genre.prepend(games.icon(info.emblem));
+    eyebrow.append(genre, element('span', '', project.period));
     const title = element('h3', 'shelf-title');
     const open = link(games.name(project), detail, 'shelf-link');
     open.append(games.icon('arrow'));
