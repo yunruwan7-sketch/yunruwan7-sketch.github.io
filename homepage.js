@@ -53,20 +53,7 @@
     return node;
   }
 
-  function projectActions(project, primaryText) {
-    const actions = element('div', 'home-actions');
-    const open = link(primaryText || '查看项目', '#work/' + project.id + '/overview', 'home-project-link');
-    open.setAttribute('aria-label', '查看' + project.title);
-    actions.append(open);
-    if (project.playUrl && project.showDemoOnResume) {
-      const play = link(project.playLabel, project.playUrl, 'home-project-link home-demo-link', true);
-      play.setAttribute('aria-label', project.title + '在线试玩');
-      actions.append(play);
-    } else if (project.playUrl) {
-      actions.append(element('span', 'home-play-status', '可试玩'));
-    }
-    return actions;
-  }
+  const games = window.GamePortfolio;
 
   function renderHero(data) {
     const hero = element('header', 'home-hero');
@@ -80,12 +67,12 @@
     main.append(identity);
     const showcase = element('nav', 'home-showcase');
     showcase.setAttribute('aria-label', '游戏作品预览');
-    ['workplace-oasis', 'band-rhythm', 'train-rescue', 'sheep-castle'].forEach(function (id, index) {
+    games.order.forEach(function (id, index) {
       const project = (data.projects || []).find(function (item) { return item.id === id; });
       if (!project || !project.coverImage) return;
       const item = link('', '#work/' + id + '/overview', 'home-showcase-item home-showcase-' + id);
       item.setAttribute('aria-label', '查看' + project.title);
-      item.append(image(project.coverImage, '', 'home-showcase-image', true));
+      item.append(image(games.art(project), '', 'home-showcase-image', true));
       const label = element('span', 'home-showcase-label');
       label.append(element('span', 'home-showcase-number', '0' + (index + 1)), element('strong', '', project.title));
       item.append(label);
@@ -111,54 +98,46 @@
     return hero;
   }
 
-  const gamePresentation = {
-    'workplace-oasis': {
-      className: 'home-game-oasis',
-      label: '元素合成 · 模拟养成'
-    },
-    'band-rhythm': {
-      className: 'home-game-band',
-      label: '节奏战斗'
-    },
-    'train-rescue': {
-      className: 'home-game-train',
-      label: '悬疑解谜'
-    },
-    'sheep-castle': {
-      className: 'home-game-sheep',
-      label: '3D 跑酷解谜'
-    }
-  };
-
   function renderGameCard(project) {
-    const content = gamePresentation[project.id];
-    const card = element('article', 'home-game-card ' + content.className);
-    const featured = project.featured === true;
-    card.classList.toggle('home-game-featured', featured);
+    const info = games.catalogue[project.id];
+    const card = element('article', 'home-game-card');
     card.dataset.project = project.id;
-    if (project.coverImage) {
-      const art = element('figure', 'home-game-art');
-      art.append(image(project.coverImage, project.coverAlt || project.title + '作品封面', 'home-image', featured));
-      card.append(art);
-    } else {
-      const art = element('figure', 'home-game-art home-game-art-empty');
-      art.append(element('div', 'home-game-placeholder', '正式封面待补充'));
-      art.append(element('figcaption', 'home-image-caption', '作品封面'));
-      card.append(art);
+    const detail = '#work/' + project.id + '/overview';
+    const art = element('div', 'shelf-art');
+    art.append(image(games.art(project), '', 'shelf-cover'));
+    if (info.award) {
+      const award = element('span', 'shelf-award', info.award);
+      award.prepend(games.icon('trophy'));
+      art.append(award);
     }
-    const copy = element('div', 'home-game-copy');
-    copy.append(element('p', 'home-game-type', [project.engine, content.label].filter(Boolean).join(' · ')));
-    copy.append(element('h3', 'home-game-title', project.title));
-    copy.append(element('p', 'home-game-summary', project.summary));
-    const eventLabel = project.eventLabel || project.team;
-    if (eventLabel || project.period) {
-      const event = element('p', 'home-game-event');
-      if (eventLabel) event.append(element('span', 'home-game-event-name', eventLabel));
-      if (project.period) event.append(element('span', 'home-game-period', project.period));
-      copy.append(event);
+    const watch = link('', project.reelPageUrl || '#work/' + project.id + '/media', 'shelf-watch', !!project.reelPageUrl);
+    watch.setAttribute('aria-label', (project.reelPageUrl ? '在 TapTap 观看' : '播放') + project.title + '实机演示');
+    if (project.reelUrl) {
+      watch.addEventListener('click', function (event) {
+        if (event.button || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+        event.preventDefault();
+        window.dispatchEvent(new CustomEvent('portfolio:video', { detail: { id: project.id } }));
+      });
     }
-    copy.append(projectActions(project, featured ? '查看项目详情' : undefined));
-    card.append(copy);
+    watch.append(games.icon('play'), element('span', '', project.reelDuration));
+    art.append(watch);
+    const copy = element('div', 'shelf-copy');
+    const eyebrow = element('p', 'shelf-kicker');
+    eyebrow.append(element('span', '', info.genre), element('span', '', project.period));
+    const title = element('h3', 'shelf-title');
+    const open = link(games.name(project), detail, 'shelf-link');
+    open.append(games.icon('arrow'));
+    title.append(open);
+    const bottom = element('div', 'shelf-bottom');
+    bottom.append(element('span', '', project.role));
+    if (project.playUrl) {
+      const play = link(project.playLabel || '在线试玩', project.playUrl, 'shelf-play home-demo-link', true);
+      play.setAttribute('aria-label', '试玩' + project.title);
+      play.append(games.icon('out'));
+      bottom.append(play);
+    }
+    copy.append(eyebrow, title, element('p', 'shelf-summary', info.blurb), bottom);
+    card.append(art, copy);
     return card;
   }
 
@@ -186,7 +165,7 @@
     section.id = 'games';
     section.append(sectionHeading('游戏项目', '', '01', 'GAME PROJECTS'));
     const grid = element('div', 'home-games-grid');
-    ['train-rescue', 'workplace-oasis', 'band-rhythm', 'sheep-castle'].forEach(function (id) {
+    games.order.forEach(function (id) {
       if (projects.has(id)) grid.append(renderGameCard(projects.get(id)));
     });
     section.append(grid);

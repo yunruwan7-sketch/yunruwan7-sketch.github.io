@@ -14,7 +14,6 @@
   const tabs = ['materials', 'overview', 'media'];
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let selectedProject = null;
-  let selectedTab = 'materials';
   let slideReader = null;
   const resourceGroups = new Map();
   let toastTimer;
@@ -156,149 +155,278 @@
     if (location.hash === hash) return;
     location.hash = hash;
   }
-  function revealProjectChoice(button) {
-    if (!projectList || !button || projectList.scrollWidth <= projectList.clientWidth + 1) return;
-    const listBounds = projectList.getBoundingClientRect();
-    const buttonBounds = button.getBoundingClientRect();
-    let left = projectList.scrollLeft;
-    if (buttonBounds.left < listBounds.left + 4) left += buttonBounds.left - listBounds.left - 4;
-    else if (buttonBounds.right > listBounds.right - 4) left += buttonBounds.right - listBounds.right + 4;
-    left = Math.max(0, Math.min(left, projectList.scrollWidth - projectList.clientWidth));
-    if (Math.abs(left - projectList.scrollLeft) > 1) {
-      projectList.scrollTo({ left, top: projectList.scrollTop, behavior: reducedMotion ? 'auto' : 'smooth' });
-    }
+  const games = window.GamePortfolio;
+  const gameList = games.order.map(id => projects.find(p => p.id === id)).filter(Boolean);
+  const pad = n => String(n).padStart(2, '0');
+  const gameHref = (p, section = 'overview') => '#work/' + p.id + '/' + section;
+  let currentStage;
+
+  function picture(src, alt, lazy = false) {
+    const image = node('img');
+    image.alt = alt;
+    image.decoding = 'async';
+    if (lazy) image.loading = 'lazy';
+    image.src = src;
+    return image;
   }
-  function renderMetadata(project) {
-    const target = $('#project-meta');
-    if (!target) return;
-    target.replaceChildren();
-    [[project.roleLabel || '我的职责', project.role], ['项目时间', project.period], [project.category === 'game' ? '所属赛事' : '项目形式', project.team], ['赛事创作期', project.eventPeriod], [project.category === 'game' ? '开发引擎' : '工具', project.engine]].forEach(([label, value]) => {
-      if (!value || pending(value)) return;
-      const item = node('div', 'meta-item');
-      item.append(node('span', 'meta-label', label), node('span', 'meta-value', compact(value)));
-      target.append(item);
-    });
+  function control(label, className) {
+    const button = node('button', className);
+    button.type = 'button';
+    button.setAttribute('aria-label', label);
+    return button;
   }
-  function renderProject(project) {
-    const index = projects.indexOf(project);
-    setText('#project-kicker', categories[project.category] || '作品');
-    setText('#breadcrumb-title', project.shortTitle || project.title);
-    const collection = categories[project.category] || '作品';
-    const collectionHash = `#${collectionAnchors[project.category] || 'home'}`;
-    if ($('#collection-link')) { $('#collection-link').href = collectionHash; $('#collection-link').textContent = collection; }
-    if ($('#back-to-collection')) { $('#back-to-collection').href = collectionHash; $('#back-to-collection').textContent = `返回${collection}`; }
-    setText('#project-title', project.title);
-    setText('#project-status', project.status || '内容待补充');
-    setText('#project-summary', project.summary || '项目介绍待补充。');
-    setText('#project-counter', `${String(index + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')}`);
-    document.title = `${string(project.title)} · ${data.name || '游戏策划作品集'}`;
-    choiceButtons.forEach((button, position) => {
-      const current = position === index;
-      button.classList.toggle('active', current);
-      button.setAttribute('aria-current', current ? 'true' : 'false');
-      const icon = button.querySelector('.choice-icon');
-      if (icon) icon.textContent = current ? '📂' : '📁';
-    });
-    revealProjectChoice(choiceButtons[index]);
-    const tags = $('#project-tags');
-    if (tags) {
-      tags.replaceChildren();
-      array(project.tags).forEach((value) => tags.append(node('span', 'tag', value)));
+  function swipeOn(element, move) {
+    let start;
+    element.addEventListener('touchstart', e => {
+      start = e.touches.length === 1 ? e.touches[0] : null;
+    }, { passive: true });
+    element.addEventListener('touchend', e => {
+      if (!start) return;
+      const end = e.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(end.clientY - start.clientY) * 1.5) move(dx < 0 ? 1 : -1);
+      start = null;
+    }, { passive: true });
+  }
+  function renderStage(project, shots) {
+    const host = $('#stage-host');
+    const oldVideo = host.querySelector('video[src]');
+    if (oldVideo) {
+      oldVideo.pause();
+      oldVideo.removeAttribute('src');
+      oldVideo.load();
     }
-    renderMetadata(project);
-    renderProjectActions(project);
-    renderGallery(project);
-    const related = $('#related-projects');
-    if (related) {
-      const peers = projects.filter((item) => item.category === project.category && item.id !== project.id);
-      related.replaceChildren();
-      related.hidden = !peers.length;
-      if (peers.length) {
-        related.append(node('p', '', `其他${collection}`));
-        peers.forEach((item) => related.append(link(item.shortTitle || item.title, `#work/${item.id}/overview`, 'related-link')));
+    host.replaceChildren();
+    const info = games.catalogue[project.id];
+    const poster = info.poster ? './assets/work/' + info.poster : games.art(project);
+    const source = safeUrl(project.reelUrl);
+    const external = safeUrl(project.reelPageUrl);
+    const label = external ? '在 TapTap 观看演示' : '实机演示';
+    const frame = node('div', 'reel-frame');
+    const cover = external ? link('', external, 'reel-cover') : control('播放实机演示', 'reel-cover');
+    cover.setAttribute('aria-label', (external ? label : '播放实机演示') + ' · ' + project.title + ' ' + project.reelDuration);
+    const playIcon = node('span', 'reel-play');
+    playIcon.append(games.icon('play'));
+    const reelLabel = node('strong', 'reel-label', label);
+    if (external) reelLabel.append(games.icon('out'));
+    const heroImage = picture(poster, '');
+    heroImage.fetchPriority = 'high';
+    cover.append(heroImage, playIcon, reelLabel, node('span', 'reel-runtime', project.reelDuration));
+    frame.append(cover);
+
+    // Attach the movie only on demand. Opening a project should never fetch a 28 MB recording.
+    let video;
+    if (source) {
+      video = node('video', 'project-video');
+      video.playsInline = true;
+      video.controls = true;
+      video.hidden = true;
+      video.preload = 'none';
+      video.poster = poster;
+      video.setAttribute('aria-label', project.title + '实机演示');
+      const error = node('p', 'reel-error');
+      error.hidden = true;
+      error.append('视频暂时无法播放。', link('打开视频文件', source, 'reel-original'));
+      video.addEventListener('error', () => { error.hidden = false; });
+      frame.append(video, error);
+    }
+    const still = control('查看大图', 'reel-zoom');
+    still.setAttribute('aria-haspopup', 'dialog');
+    still.hidden = true;
+    const photo = node('img');
+    still.append(photo, games.icon('zoom'));
+    frame.append(still);
+    const track = node('div', 'reel-thumbs');
+    track.setAttribute('role', 'group');
+    track.setAttribute('aria-label', '选择演示或截图');
+    const readout = node('p', 'reel-caption');
+    readout.setAttribute('aria-live', 'polite');
+    const count = shots.length + 1;
+    let current = 0;
+    const thumbs = [null, ...shots].map((item, i) => {
+      const thumb = control(i ? '查看截图 · ' + item.alt : label, i ? 'reel-thumb game-screenshot-button' : 'reel-thumb');
+      if (i) thumb.title = item.caption || item.alt;
+      thumb.append(picture(i ? games.thumbnail(item.src) : poster, ''));
+      if (!i) thumb.append(games.icon('play'));
+      thumb.addEventListener('click', () => {
+        if (i === 0 && current === 0) {
+          if (video && !video.hidden && !video.paused) video.pause();
+          else cover.click();
+          return;
+        }
+        if (i && i === current) return openGallery(project, shots, current - 1, thumb);
+        select(i);
+      });
+      track.append(thumb);
+      return thumb;
+    });
+    function select(index) {
+      current = (index + count) % count;
+      if (video && current) video.pause();
+      if (video) video.hidden = current !== 0 || !video.hasAttribute('src');
+      cover.hidden = !!current || !!(video && !video.hidden);
+      still.hidden = !current;
+      frame.classList.toggle('show-still', !!current);
+      const item = shots[current - 1];
+      if (item) {
+        photo.src = item.src;
+        photo.alt = item.alt;
+        still.setAttribute('aria-label', '放大 · ' + item.alt);
       }
+      readout.textContent = item ? item.caption || item.alt : external ? '在 TapTap 作品页选择「实机画面」观看。' : project.reelNote || '';
+      thumbs.forEach((thumb, i) => {
+        thumb.setAttribute('aria-pressed', String(i === current));
+        thumb.tabIndex = i === current ? 0 : -1;
+      });
+      const active = thumbs[current];
+      const target = active.offsetLeft - (track.clientWidth - active.offsetWidth) / 2;
+      if (track.scrollWidth > track.clientWidth) track.scrollLeft = Math.max(0, target);
     }
+    function play() {
+      select(0);
+      if (!video) return;
+      if (!video.hasAttribute('src')) video.src = source;
+      cover.hidden = true;
+      video.hidden = false;
+      video.focus({ preventScroll: true });
+      video.play().catch(() => { /* Native controls remain available if playback needs a gesture. */ });
+    }
+    if (video) cover.addEventListener('click', play);
+    still.addEventListener('click', () => openGallery(project, shots, current - 1, still));
+    swipeOn(cover, delta => select(current + delta));
+    swipeOn(still, delta => select(current + delta));
+    track.addEventListener('keydown', event => {
+      const keys = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: count - 1 };
+      if (!(event.key in keys)) return;
+      event.preventDefault();
+      select(keys[event.key]);
+      thumbs[current].focus({ preventScroll: true });
+    });
+    host.append(frame, track, readout);
+    select(0);
+    return { play, select, pause: () => video?.pause() };
+  }
+
+  function renderGameNav(project) {
+    const at = gameList.indexOf(project);
+    const page = $('#game-pager');
+    const counter = node('span', 'folio-count');
+    counter.append(node('strong', '', pad(at + 1)), ' / ' + pad(gameList.length));
+    const arrow = delta => {
+      const other = gameList[(at + delta + gameList.length) % gameList.length];
+      const go = link('', gameHref(other), 'folio-step');
+      go.append(games.icon(delta > 0 ? 'right' : 'left'));
+      go.title = (delta > 0 ? '下一个' : '上一个') + ' · ' + games.name(other);
+      go.setAttribute('aria-label', go.title);
+      return go;
+    };
+    page.replaceChildren(arrow(-1), counter, arrow(1));
+    $('#collection-link').replaceChildren(games.icon('back'), '游戏项目');
+    const related = $('#related-projects');
+    const header = node('div', 'more-heading');
+    const back = link('全部项目', '#games', 'all-games');
+    back.append(games.icon('arrow'));
+    header.append(node('h2', '', '其他游戏项目'), back);
+    const list = node('div', 'more-list');
+    for (const other of gameList) {
+      if (other === project) continue;
+      const card = link('', gameHref(other), 'more-game');
+      const title = node('span', '', games.name(other));
+      title.append(games.icon('arrow'));
+      card.append(picture(games.art(other), '', true), title);
+      list.append(card);
+    }
+    related.replaceChildren(header, list);
+  }
+
+  function renderGameStory(project, info, shots) {
+    const panel = $('#case-panel');
+    const text = node('div', 'design-copy');
+    const title = node('h2', '', info.question);
+    title.id = 'design-title';
+    const eyebrow = node('p', 'folio-label', '设计思路');
+    eyebrow.prepend(games.icon('note'));
+    text.append(eyebrow, title);
+    for (const paragraph of [project.designGoal || info.lead, project.coreDesign]) {
+      if (paragraph) text.append(node('p', 'design-prose', paragraph));
+    }
+    const index = shots.findIndex(shot => shot.src.endsWith('/' + info.feature));
+    const feature = shots[index];
+    const art = node('figure', 'design-figure');
+    if (feature) {
+      const zoom = control('放大 · ' + feature.alt, 'reel-zoom');
+      zoom.setAttribute('aria-haspopup', 'dialog');
+      zoom.append(picture(games.thumbnail(feature.src), feature.alt, true), games.icon('zoom'));
+      zoom.addEventListener('click', () => openGallery(project, shots, index, zoom));
+      art.append(zoom, node('figcaption', '', feature.caption || feature.alt));
+    }
+    const work = node('div', 'design-work');
+    work.append(node('h3', '', project.contributionTitle || '我的职责'));
+    const items = node('ul');
+    for (const task of project.contributions) items.append(node('li', '', task));
+    work.append(items);
+    if (project.eventBackground) {
+      const line = node('p', 'design-context', project.eventBackground);
+      if (safeUrl(project.eventSourceUrl)) {
+        const event = link('赛事介绍', project.eventSourceUrl, 'event-more');
+        event.append(games.icon('out'));
+        line.append(event);
+      }
+      work.append(line);
+    }
+    panel.replaceChildren(text, art, work);
+  }
+
+  function renderProject(project) {
+    const info = games.catalogue[project.id];
+    const shots = games.stills(project).filter(shot => safeUrl(shot.src));
+    document.title = project.title + ' · ' + data.name + '的作品集';
+    $('#project-page').dataset.game = project.id;
+    $('#project-page').style.setProperty('--cover', 'url("' + games.art(project) + '")');
+    renderGameNav(project);
+    $('#project-kicker').replaceChildren(node('span', '', info.genre), node('span', '', project.engine));
+    setText('#project-title', games.name(project));
+    setText('#project-summary', info.synopsis || project.summary);
+    const meta = $('#project-meta');
+    meta.replaceChildren();
+    function fact(icon, label, value) {
+      const key = node('dt', '', label);
+      key.prepend(games.icon(icon));
+      meta.append(key, node('dd', '', value));
+    }
+    fact('role', '我的角色', project.role);
+    fact('time', project.eventPeriod ? '赛事时间' : '项目时间', project.eventPeriod || project.period);
+    fact('flag', '所属赛事', info.event || project.team);
+    if (info.award) fact('trophy', '获奖情况', info.award);
+    const tryGame = link(project.playLabel || '在线试玩', safeUrl(project.playUrl), 'project-play');
+    tryGame.prepend(games.icon('game'));
+    tryGame.target = '_blank';
+    tryGame.rel = 'noopener noreferrer';
+    tryGame.addEventListener('click', () => currentStage.pause());
+    const docs = link('策划文档', gameHref(project, 'materials'), 'docs-jump');
+    docs.prepend(games.icon('file'));
+    docs.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      currentStage.pause();
+      if (location.hash === docs.hash) {
+        event.preventDefault();
+        jumpToResources();
+      }
+    });
+    $('#project-actions').replaceChildren(tryGame, docs);
+    $('#game-keys').replaceChildren(games.icon('keys'), node('span', '', info.controls || project.playInstructions));
+    currentStage = renderStage(project, shots);
+    renderGameStory(project, info, shots);
+    renderResourceBrowser(project);
     animateIn($('#project-view'));
   }
-  function projectMedia(project) {
-    const media = array(project.gallery).map((item) => ({
-      src: safeUrl(item && item.src),
-      alt: string(item && item.alt) || `${string(project.title)}作品截图`,
-      caption: string(item && item.caption),
-      type: string(item && item.type),
-      sourceUrl: safeUrl(item && item.sourceUrl)
-    })).filter((item) => item.src);
-    if (!media.length && safeUrl(project.coverImage)) media.push({
-      src: safeUrl(project.coverImage), alt: `${string(project.title)}作品画面`, caption: string(project.coverCaption), type: ''
-    });
-    return media;
+  function jumpToResources() {
+    currentStage?.pause();
+    const papers = $('#resource-browser');
+    papers.focus({ preventScroll: true });
+    papers.scrollIntoView({ block: 'start', behavior: reducedMotion ? 'instant' : 'smooth' });
   }
-  function renderProjectActions(project) {
-    const target = $('#project-actions');
-    if (!target) return;
-    target.replaceChildren();
-    const play = safeUrl(project.playUrl);
-    const documentUrl = safeUrl(project.documentUrl);
-    const reel = safeUrl(project.reelUrl);
-    const originalFile = safeUrl(project.originalFileUrl);
-    if (project.category === 'game') {
-      const pauseDemo = () => document.querySelectorAll('#stage-host video').forEach((video) => video.pause());
-      if (play) {
-        const start = link(project.playLabel || '立即试玩', play, 'project-action project-action-primary project-play');
-        start.setAttribute('aria-label', `${string(project.title)}：${project.playLabel || '立即试玩'}`);
-        start.addEventListener('click', pauseDemo);
-        target.append(start);
-      } else {
-        const pendingPlay = node('button', 'project-action project-play project-play-pending', '试玩待补充');
-        pendingPlay.type = 'button';
-        pendingPlay.disabled = true;
-        target.append(pendingPlay);
-      }
-      // Videos and design documents each have their own content tab below.
-      if (play && project.playInstructions) target.append(node('p', 'project-action-note', project.playInstructions));
-      target.hidden = false;
-      return;
-    }
-    if (play) {
-      const start = link('立即试玩', play, 'project-action project-action-primary');
-      start.setAttribute('aria-label', `${string(project.title)}：立即试玩`);
-      start.target = '_blank'; start.rel = 'noopener noreferrer';
-      target.append(start);
-    }
-    if (safeUrl(project.embedUrl)) {
-      const embed = node('button', 'project-action project-action-embed', '在页面中试玩');
-      embed.type = 'button';
-      embed.addEventListener('click', () => showMedia(project, () => launchGame(project)));
-      target.append(embed);
-    }
-    if (reel && !/^https?:\/\//i.test(reel) && /\.(?:mp4|webm|m4v|ogv)(?:[?#]|$)/i.test(reel)) {
-      const watchLabel = project.category === 'aigc' ? '播放完整影片' : `播放${project.reelLabel || '作品视频'}`;
-      const watch = node('button', 'project-action project-action-primary', watchLabel);
-      watch.type = 'button';
-      watch.setAttribute('aria-label', `${string(project.title)}：${watchLabel}`);
-      watch.addEventListener('click', () => showMedia(project, () => launchVideo(project)));
-      target.append(watch);
-    } else if (reel) target.append(link('观看作品视频', reel, 'project-action project-action-secondary'));
-    if (documentUrl) {
-      const label = project.category === 'analysis' ? '打开完整拆解' : project.category === 'aigc' ? '创作说明' : project.documentLabel || '阅读设计案';
-      if (projectDocumentPages(project).length) {
-        const read = node('button', 'project-action project-action-secondary', label);
-        read.type = 'button';
-        read.setAttribute('aria-haspopup', 'dialog');
-        read.addEventListener('click', () => previewDocument(project, documentUrl, read));
-        target.append(read);
-      } else target.append(link(label, documentUrl, 'project-action project-action-secondary'));
-    }
-    if (originalFile && project.category !== 'aigc') target.append(link(project.originalFileLabel || '查看原文件', originalFile, 'project-action project-action-secondary'));
-    if (play && project.playInstructions) target.append(node('p', 'project-action-note', project.playInstructions));
-    if (project.mediaVersionNote) target.append(node('p', 'project-action-note', project.mediaVersionNote));
-    target.hidden = !target.children.length;
-  }
-  function showMedia(project, action) {
-    navigate(project.id, 'media');
-    renderRoute();
-    if (action) action();
-  }
+
   function projectResources(project) {
     return array(project.resources).filter((resource) => project.category !== 'game' || ['document', 'folder'].includes(resource.kind)).map((resource, index) => ({
       ...resource,
@@ -323,7 +451,6 @@
     const itemLabel = project.category === 'game' ? '份文档' : '份资料';
     let current = resourceGroups.get(project.id) || allLabel;
     if (current !== allLabel && !actualGroups.includes(current)) current = allLabel;
-    const kinds = { document: '文档', image: '图片', video: '视频', play: '试玩', folder: '文件夹' };
     const groupLabel = (group) => project.category === 'aigc'
       ? ({ '试玩与视频': '影片与剧照', '美术': '海报', '分析与创作': '创作说明与源文件' }[group] || group)
       : project.category === 'analysis' && group === '分析与创作' ? '拆解报告与原页' : group;
@@ -341,69 +468,22 @@
       setText('#resource-summary', group === allLabel ? `${resources.length} ${itemLabel}` : `${groupLabel(group)} · ${visible.length} ${itemLabel}`);
       results.replaceChildren();
       results.removeAttribute('role');
-      const groupLists = new Map();
-      visible.forEach((resource) => {
-        if (!groupLists.has(resource.group)) {
-          const section = node('section', 'resource-group');
-          if (actualGroups.length > 1) section.append(node('h3', 'resource-group-heading', groupLabel(resource.group)));
-          const list = node('div', 'resource-file-list');
-          list.setAttribute('role', 'list');
-          section.append(list);
-          results.append(section);
-          groupLists.set(resource.group, list);
-        }
-        const card = node('article', 'resource-card');
-        card.setAttribute('role', 'listitem');
-        const copy = node('div', 'resource-copy');
-        copy.append(node('span', 'resource-kind', kinds[resource.kind] || '资料'), node('h4', 'resource-title', resource.title));
-        if (resource.description) copy.append(node('p', 'resource-description', resource.description));
-        const actions = node('div', 'resource-actions');
-        if (project.category !== 'game' && resource.previewPages.length) {
-          const preview = node('button', 'resource-preview', '在站内阅读');
-          preview.type = 'button';
-          preview.setAttribute('aria-label', `在站内阅读：${resource.title}`);
-          preview.setAttribute('aria-haspopup', 'dialog');
-          preview.addEventListener('click', () => previewDocument({
-            ...project,
-            documentTitle: resource.title,
-            documentPages: resource.previewPages,
-            documentExcerpt: resource.excerpt == null ? !!project.documentExcerpt : !!resource.excerpt
-          }, resource.url || safeUrl(project.documentUrl), preview));
-          actions.append(preview);
-        } else if (project.category !== 'game' && resource.previewImage) {
-          const preview = node('button', 'resource-preview', '查看原图');
-          preview.type = 'button';
-          preview.setAttribute('aria-label', `查看原图：${resource.title}`);
-          preview.setAttribute('aria-haspopup', 'dialog');
-          preview.addEventListener('click', () => openGallery(project, [{
-            src: resource.previewImage,
-            alt: resource.title,
-            caption: resource.title,
-            type: resource.previewImage === safeUrl(project.coverImage) && /海报/.test(resource.title) ? 'poster' : 'image',
-            sourceUrl: resource.url
-          }], 0, preview));
-          actions.append(preview);
-        } else if (project.category !== 'game' && resource.kind === 'video' && resource.url && !/^https?:\/\//i.test(resource.url)) {
-          const play = node('button', 'resource-preview', '播放视频');
-          play.type = 'button';
-          play.setAttribute('aria-label', `播放视频：${resource.title}`);
-          play.addEventListener('click', () => showMedia(project, () => launchVideo({
-            ...project,
-            reelUrl: resource.url,
-            videoPoster: resource.videoPoster || project.videoPoster
-          })));
-          actions.append(play);
-        }
-        if (resource.url) {
-          let label = resource.kind === 'folder' ? '打开文件夹' : resource.kind === 'play' ? '立即试玩' : resource.kind === 'image' ? '打开源文件' : resource.kind === 'video' ? '打开视频' : /^https?:\/\//i.test(resource.url) ? '打开原文' : '打开原文件';
-          const original = link(label, resource.url, 'resource-open');
-          original.setAttribute('aria-label', `${label}：${resource.title}`);
-          if (!/^https?:\/\//i.test(resource.url)) { original.target = '_blank'; original.rel = 'noopener noreferrer'; }
-          actions.append(original);
-        }
-        card.append(copy, actions);
-        groupLists.get(resource.group).append(card);
-      });
+      if (visible.length) results.setAttribute('role', 'list');
+      for (const resource of visible) {
+        const folder = resource.kind === 'folder';
+        const item = node('div', 'paper-item');
+        item.setAttribute('role', 'listitem');
+        const card = link('', resource.url, 'paper-link');
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+        card.setAttribute('aria-label', '打开' + (folder ? '文件夹' : '文档') + ' · ' + resource.title);
+        const caption = node('span', 'paper-name');
+        caption.append(node('small', '', groupLabel(resource.group) + (folder ? ' · 文件夹' : '')), node('strong', '', resource.title));
+        if (resource.description) caption.append(node('span', 'paper-hint', resource.description));
+        card.append(games.icon(folder ? 'folder' : 'file'), caption, games.icon('out'));
+        item.append(card);
+        results.append(item);
+      }
       if (!visible.length) results.append(node('p', 'material-note', project.category === 'game' ? '策划文档待补充。' : '该项目暂无已接入的资料。'));
     }
     [allLabel, ...actualGroups].forEach((group) => {
@@ -442,6 +522,12 @@
       count.textContent = `${current + 1} / ${media.length}`;
     }
     if (media.length > 1) {
+      swipeOn(image, delta => show(current + delta));
+      $('#document-dialog').onkeydown = event => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        show(current + (event.key === 'ArrowRight' ? 1 : -1));
+      };
       const previous = node('button', 'gallery-arrow', '上一张');
       const next = node('button', 'gallery-arrow', '下一张');
       previous.type = next.type = 'button';
@@ -453,317 +539,14 @@
     }
     target.append(heading, controls, image, caption, original);
     show(current);
-    showDialog($('#document-dialog'), trigger);
-  }
-  function renderGallery(project) {
-    const host = $('#stage-host');
-    if (!host) return;
-    host.querySelectorAll('video').forEach((video) => video.pause());
-    host.replaceChildren();
-    if (project.category === 'game') {
-      host.classList.remove('has-real-media', 'is-playing');
-      const reel = safeUrl(project.reelUrl);
-      const reelPage = safeUrl(project.reelPageUrl);
-      if (reel) {
-        const player = node('section', 'game-demo-video');
-        const reelTitle = project.reelTitle || '演示视频';
-        player.setAttribute('aria-label', `${string(project.title)}${reelTitle}`);
-        const heading = node('div', 'game-demo-heading');
-        heading.append(node('h3', '', reelTitle));
-        if (project.reelDuration) heading.append(node('span', '', project.reelDuration));
-        const video = node('video', 'project-video');
-        video.controls = true;
-        video.playsInline = true;
-        video.preload = 'metadata';
-        video.src = reel;
-        video.setAttribute('aria-label', `${string(project.title)}${reelTitle}播放器`);
-        const poster = safeUrl(project.videoPoster);
-        if (poster) video.poster = poster;
-        const error = node('div', 'game-demo-error');
-        error.hidden = true;
-        error.setAttribute('role', 'status');
-        error.append(node('p', '', '视频暂时无法播放。'), link('打开视频文件', reel, 'video-original'));
-        video.addEventListener('error', () => { error.hidden = false; });
-        player.append(heading, video, error);
-        if (project.reelNote) player.append(node('p', 'game-demo-note', project.reelNote));
-        host.append(player);
-      } else if (reelPage) {
-        const player = node('section', 'game-demo-external');
-        const heading = node('div', 'game-demo-heading');
-        heading.append(node('h3', '', '演示视频'), node('span', '', `${project.reelDuration || ''} · TapTap`));
-        const watch = link('', reelPage, 'game-demo-watch');
-        watch.setAttribute('aria-label', `${string(project.title)}：在 TapTap 观看演示`);
-        const poster = safeUrl(project.videoPoster);
-        if (poster) {
-          const image = node('img', '');
-          image.src = poster;
-          image.alt = `${string(project.title)}实机演示预览`;
-          watch.append(image);
-        }
-        watch.append(node('span', 'game-demo-watch-label', '在 TapTap 观看演示'));
-        player.append(heading, watch, node('p', 'game-demo-note', '打开作品页后，选择「实机画面」观看演示视频。'));
-        host.append(player);
-      }
-      const screenshots = array(project.gallery).filter((item) => item.type === 'screenshot' && safeUrl(item.src)).map((item) => ({
-        src: safeUrl(item.src), alt: string(item.alt), caption: string(item.caption)
-      }));
-      if (screenshots.length) {
-        const gallery = node('section', 'game-screenshots');
-        const heading = node('div', 'game-demo-heading');
-        heading.append(node('h3', '', project.galleryLabel || '游戏截图'), node('span', '', `${screenshots.length} 张`));
-        const grid = node('div', 'game-screenshot-grid');
-        screenshots.forEach((item, index) => {
-          const figure = node('figure', 'game-screenshot');
-          const zoom = node('button', 'game-screenshot-button');
-          zoom.type = 'button';
-          zoom.setAttribute('aria-label', `查看大图：${item.alt}`);
-          const image = node('img', '');
-          image.src = item.src; image.alt = item.alt; image.loading = 'lazy';
-          zoom.append(image, node('span', 'game-screenshot-zoom', '查看大图'));
-          zoom.addEventListener('click', () => openGallery(project, screenshots, index, zoom));
-          figure.append(zoom, node('figcaption', '', item.caption || item.alt));
-          grid.append(figure);
-        });
-        gallery.append(heading, grid);
-        host.append(gallery);
-      }
-      const missing = [];
-      if (!screenshots.length) missing.push('游戏截图');
-      if (!reel && !reelPage) missing.push('演示视频');
-      if (missing.length) {
-        const placeholders = node('div', 'game-media-placeholders');
-        placeholders.classList.toggle('has-video', !!reel || !!reelPage || !!screenshots.length);
-        missing.forEach((title) => {
-          const item = node('section', 'game-media-placeholder');
-          item.append(node('h3', '', title), node('p', '', '待补充'));
-          placeholders.append(item);
-        });
-        host.append(placeholders);
-      }
-      if ($('#project-tags')) $('#project-tags').hidden = true;
-      return;
-    }
-    if ($('#project-tags')) $('#project-tags').hidden = false;
-    const media = projectMedia(project);
-    host.classList.toggle('has-real-media', !!media.length);
-    host.classList.remove('is-playing');
-    if (!media.length) {
-      const empty = node('div', 'media-unavailable');
-      empty.append(node('p', 'media-unavailable-label', '作品材料'), node('h3', '', safeUrl(project.playUrl) ? '打开游戏，直接体验' : '原始作品素材待补充'));
-      empty.append(node('p', '', project.mediaNote || (safeUrl(project.playUrl) ? '可通过上方“立即试玩”进入游戏页面。' : '这里将展示项目本身的截图、海报或设计文档页面。')));
-      if (safeUrl(project.playUrl)) empty.append(link('立即试玩', safeUrl(project.playUrl), 'project-action project-action-primary'));
-      else if (safeUrl(project.documentUrl)) empty.append(link('打开原始材料', safeUrl(project.documentUrl), 'project-action project-action-secondary'));
-      host.append(empty);
-      return;
-    }
-    let current = 0;
-    const gallery = node('section', 'project-gallery');
-    gallery.setAttribute('aria-label', `${string(project.title)}作品画面`);
-    const imageButton = node('button', 'gallery-main');
-    imageButton.type = 'button';
-    imageButton.setAttribute('aria-label', '放大当前作品画面');
-    const image = node('img', 'real-project-image');
-    image.decoding = 'async';
-    imageButton.append(image, node('span', 'gallery-zoom-label', '点击查看大图'));
-    const bottom = node('div', 'gallery-bottom');
-    const caption = node('p', 'gallery-caption');
-    const controls = node('div', 'gallery-controls');
-    const count = node('span', 'gallery-count');
-    const thumbs = node('div', 'gallery-thumbnails');
-    const thumbButtons = [];
-    function show(index) {
-      current = (index + media.length) % media.length;
-      const item = media[current];
-      image.src = item.src; image.alt = item.alt;
-      imageButton.classList.toggle('is-poster', item.type === 'poster');
-      caption.textContent = item.caption || item.alt;
-      count.textContent = `${String(current + 1).padStart(2, '0')} / ${String(media.length).padStart(2, '0')}`;
-      thumbButtons.forEach((button, position) => {
-        button.classList.toggle('active', position === current);
-        button.setAttribute('aria-pressed', String(position === current));
-      });
-    }
-    imageButton.addEventListener('click', () => openGallery(project, media, current, imageButton));
-    if (media.length > 1) {
-      const previous = node('button', 'gallery-arrow', '上一张');
-      const next = node('button', 'gallery-arrow', '下一张');
-      previous.type = next.type = 'button';
-      previous.setAttribute('aria-label', '上一张作品画面');
-      next.setAttribute('aria-label', '下一张作品画面');
-      previous.addEventListener('click', () => show(current - 1));
-      next.addEventListener('click', () => show(current + 1));
-      controls.append(previous, count, next);
-      media.forEach((item, index) => {
-        const button = node('button', 'gallery-thumbnail');
-        button.type = 'button';
-        button.setAttribute('aria-label', `查看第 ${index + 1} 张：${item.alt}`);
-        button.title = item.caption || item.alt;
-        const thumb = node('img', ''); thumb.src = item.src; thumb.alt = ''; thumb.loading = 'lazy';
-        button.append(thumb);
-        button.addEventListener('click', () => show(index));
-        button.addEventListener('keydown', (event) => {
-          let nextIndex = index;
-          if (event.key === 'ArrowRight') nextIndex = (index + 1) % media.length;
-          else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + media.length) % media.length;
-          else if (event.key === 'Home') nextIndex = 0;
-          else if (event.key === 'End') nextIndex = media.length - 1;
-          else return;
-          event.preventDefault(); show(nextIndex); thumbButtons[nextIndex].focus({ preventScroll: true });
-        });
-        thumbButtons.push(button); thumbs.append(button);
-      });
-    } else controls.append(count);
-    bottom.append(caption, controls);
-    gallery.append(imageButton, bottom);
-    if (media.length > 1) gallery.append(thumbs);
-    host.append(gallery);
-    show(0);
-  }
-  function launchGame(project) {
-    const host = $('#stage-host');
-    const url = safeUrl(project.embedUrl);
-    if (!host || !url) return;
-    host.querySelectorAll('video').forEach((video) => video.pause());
-    host.replaceChildren(); host.classList.add('is-playing');
-    const player = node('section', 'game-player');
-    player.setAttribute('aria-label', `${string(project.title)}在线试玩`);
-    const header = node('div', 'game-player-header');
-    header.append(node('strong', '', `${string(project.title)} · 在线试玩`));
-    const back = node('button', 'game-return', '返回作品画面'); back.type = 'button';
-    back.addEventListener('click', () => renderGallery(project)); header.append(back);
-    const frame = node('iframe', 'game-frame');
-    frame.src = url; frame.title = `${string(project.title)}可玩 Demo`;
-    frame.allow = 'autoplay; fullscreen; gamepad';
-    frame.setAttribute('allowfullscreen', '');
-    player.append(header, frame);
-    if (project.playInstructions) player.append(node('p', 'game-instructions', project.playInstructions));
-    host.append(player);
-    requestAnimationFrame(() => host.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' }));
-  }
-  function launchVideo(project) {
-    const host = $('#stage-host');
-    const url = safeUrl(project.reelUrl);
-    if (!host || !url) return;
-    if (project.category === 'game') {
-      const video = host.querySelector('video');
-      if (!video) return;
-      requestAnimationFrame(() => host.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' }));
-      const playing = video.play();
-      if (playing && typeof playing.catch === 'function') playing.catch(() => {});
-      return;
-    }
-    host.querySelectorAll('video').forEach((video) => video.pause());
-    host.replaceChildren();
-    host.classList.add('is-playing');
-    const player = node('section', 'game-player video-player');
-    player.setAttribute('aria-label', `${string(project.title)}作品视频`);
-    const header = node('div', 'game-player-header');
-    header.append(node('strong', '', `${string(project.title)} · ${project.reelLabel || '作品视频'}`));
-    const back = node('button', 'game-return', '返回作品画面');
-    back.type = 'button';
-    back.addEventListener('click', () => renderGallery(project));
-    header.append(back);
-    const video = node('video', 'project-video');
-    video.controls = true;
-    video.playsInline = true;
-    video.preload = 'metadata';
-    video.src = url;
-    video.setAttribute('aria-label', `${string(project.title)}完整作品视频`);
-    const poster = safeUrl(project.videoPoster);
-    if (poster) video.poster = poster;
-    const footer = node('div', 'video-player-footer');
-    const original = link('打开视频文件', url, 'video-original');
-    original.target = '_blank'; original.rel = 'noopener noreferrer';
-    const status = node('p', 'video-player-status', '视频暂时无法播放，可打开视频文件查看。');
-    status.hidden = true;
-    status.setAttribute('role', 'status');
-    video.addEventListener('error', () => { status.hidden = false; });
-    footer.append(original, status);
-    player.append(header, video, footer);
-    host.append(player);
-    requestAnimationFrame(() => host.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' }));
-    const playing = video.play();
-    if (playing && typeof playing.catch === 'function') playing.catch(() => {});
-  }
-
-  function caseBlock(title, content, isList) {
-    const section = node('section', 'case-block');
-    section.append(node('h3', '', title));
-    if (isList) {
-      const items = node('ul', 'case-list');
-      (array(content).length ? content : ['内容待补充。']).forEach((item) => items.append(node('li', '', clean(item))));
-      section.append(items);
-    } else section.append(node('p', '', clean(content) || '内容待补充。'));
-    return section;
-  }
-  function appendEvidence(target, project) {
-    const evidence = node('div', 'evidence-links');
-    [['观看作品视频', project.reelUrl], ['阅读文档', project.documentUrl], ['试玩 Demo', project.playUrl], ['下载项目', project.downloadUrl]].forEach(([label, value]) => {
-      const url = safeUrl(value);
-      if (url) evidence.append(link(label, url, 'evidence-link'));
-    });
-    if (evidence.children.length) target.append(evidence);
-    else target.append(node('p', 'material-note', isTemplate ? '真实项目的录屏、文档与 Demo 将接入这里。当前为框架预览。' : '暂未添加公开材料；可以在个人简历中查看项目说明。'));
-  }
-  function renderOverview(panel, project) {
-    const layout = node('div', 'overview-layout');
-    const figure = node('figure', 'overview-visual');
-    const cover = node('div', 'overview-cover');
-    const coverUrl = safeUrl(project.coverImage);
-    if (coverUrl) {
-      const image = node('img', 'overview-cover-image');
-      image.src = coverUrl;
-      image.alt = project.coverAlt || `${string(project.title)}作品封面`;
-      cover.append(image);
-    } else cover.append(node('div', 'overview-cover-placeholder', '作品封面待补充'));
-    figure.append(cover);
-    if (project.coverCaption) figure.append(node('figcaption', 'overview-image-caption', project.coverCaption));
-    layout.append(figure);
-    const copy = node('div', 'overview-copy');
-    const labels = project.category === 'aigc' ? ['故事与主题', '叙事与制作', '创作工作']
-      : project.category === 'analysis' ? ['分析范围', '拆解重点', '分析与建议']
-      : ['设计目标', '设计取舍', project.contributionTitle || '我负责的部分'];
-    if (project.designGoal) copy.append(caseBlock(labels[0], project.designGoal));
-    if (project.coreDesign) copy.append(caseBlock(labels[1], project.coreDesign));
-    if (array(project.contributions).length) copy.append(caseBlock(labels[2], project.contributions, true));
-    if (project.category === 'game' && project.eventBackground) {
-      const event = caseBlock('参赛背景', project.eventBackground);
-      if (safeUrl(project.eventSourceUrl)) event.append(link('赛事介绍', safeUrl(project.eventSourceUrl), 'event-source'));
-      copy.append(event);
-    }
-    layout.append(copy);
-    panel.append(layout);
-  }
-  function renderProcess(panel, project) {
-    const stepper = node('div', 'process-stepper');
-    stepper.setAttribute('role', 'group');
-    stepper.setAttribute('aria-label', '选择设计阶段');
-    const detail = node('div', 'process-detail');
-    detail.setAttribute('aria-live', 'polite');
-    const steps = [
-      { title: '目标定义', copy: project.designGoal },
-      { title: '方案推演', copy: project.coreDesign },
-      { title: '验证迭代', copy: array(project.validation).length ? project.validation : ['测试与迭代记录待补充。'], list: true }
-    ];
-    const controls = [];
-    function showStep(index) {
-      controls.forEach((button, position) => {
-        button.classList.toggle('active', index === position);
-        button.setAttribute('aria-pressed', String(index === position));
-      });
-      detail.replaceChildren(node('span', 'process-number', `STEP ${String(index + 1).padStart(2, '0')}`), caseBlock(steps[index].title, steps[index].copy, steps[index].list));
-      animateIn(detail);
-    }
-    steps.forEach((step, index) => {
-      const button = node('button', 'process-step');
-      button.type = 'button';
-      button.append(node('span', '', String(index + 1).padStart(2, '0')), node('strong', '', step.title));
-      button.addEventListener('click', () => showStep(index));
-      controls.push(button);
-      stepper.append(button);
-    });
-    panel.append(stepper, detail);
-    showStep(0);
+    const dialog = $('#document-dialog');
+    dialog.classList.add('expanded-still');
+    dialog.addEventListener('close', () => {
+      dialog.classList.remove('expanded-still');
+      dialog.onkeydown = null;
+    }, { once: true });
+    showDialog(dialog, trigger);
+    (controls.querySelector('button') || dialog.querySelector('button')).focus({ preventScroll: true });
   }
   function projectDocumentPages(project) {
     return array(project.documentPages).map((page, index) => ({
@@ -814,51 +597,6 @@
     }
     showDialog($('#document-dialog'), trigger);
   }
-  function renderMaterials(panel, project) {
-    const materials = node('div', 'material-list');
-    const items = [
-      ['01', '作品视频', '查看完整作品或项目演示。', project.reelUrl, false],
-      ['02', project.documentTitle || (project.resourceType === 'creation' ? '创作说明' : '策划文档'), project.documentDescription || (project.resourceType === 'creation' ? '了解创作背景、叙事与制作过程。' : '查看规则、设计依据与配置说明。'), project.documentUrl, true],
-      ['03', '试玩 Demo', '进入可运行的原型或游戏页面。', project.playUrl, false],
-      ['04', '项目源码', '查看实现与协作记录。', project.sourceUrl, false],
-      ['05', '项目下载', '下载对应平台的项目版本。', project.downloadUrl, false]
-    ];
-    items.forEach(([index, title, description, value, canPreview], position) => {
-      const url = safeUrl(value);
-      if ((!isTemplate || position > 2) && !url) return;
-      const row = node('article', 'material-item');
-      const copy = node('div', 'material-copy');
-      copy.append(node('span', 'material-type', index), node('h4', '', title), node('p', '', description));
-      row.append(copy);
-      if (url) {
-        const actions = node('div', 'material-actions');
-        if (canPreview && /\.(?:pdf|html?)(?:[?#]|$)/i.test(url)) {
-          const preview = node('button', 'material-preview', '站内预览');
-          preview.type = 'button';
-          preview.addEventListener('click', () => previewDocument(project, url, preview));
-          actions.append(preview);
-        }
-        actions.append(link('打开', url, 'material-link'));
-        row.append(actions);
-      } else row.append(node('span', 'material-status', '未接入'));
-      materials.append(row);
-    });
-    if (materials.children.length) panel.append(materials);
-    else panel.append(node('p', 'material-note', '暂未添加公开材料。设计稿和演示整理后，可从这里直接查看。'));
-  }
-  function renderPanel(project, tab) {
-    const panel = $('#case-panel');
-    if (!panel) return;
-    if ($('#resource-browser')) $('#resource-browser').hidden = tab !== 'materials';
-    if ($('#media-view')) $('#media-view').hidden = tab !== 'media';
-    if ($('#project-meta')) $('#project-meta').hidden = tab !== 'overview';
-    panel.hidden = tab !== 'overview';
-    if (tab !== 'media' && $('#stage-host')) $('#stage-host').querySelectorAll('video').forEach((video) => video.pause());
-    panel.replaceChildren();
-    if (tab === 'materials') renderResourceBrowser(project);
-    else if (tab === 'overview') renderOverview(panel, project);
-    animateIn(panel);
-  }
   function renderRoute() {
     const current = route();
     const projectPage = $('#project-page');
@@ -866,6 +604,9 @@
     const analysisPage = $('#analysis-page');
     const filmPage = $('#film-page');
     const category = current.project && current.project.category;
+    if (selectedProject !== current.project && $('#document-dialog')?.classList.contains('expanded-still')) {
+      $('#document-dialog').close();
+    }
     if (category !== 'analysis' && slideReader) { slideReader.destroy(); slideReader = null; }
     if (analysisPage) analysisPage.hidden = category !== 'analysis';
     if (filmPage) filmPage.hidden = category !== 'aigc';
@@ -904,55 +645,26 @@
         window.PortfolioFilm.render($('#film-content'), current.project, { headingLevel: 1 });
       }
       selectedProject = current.project;
-      selectedTab = null;
       return;
     }
     if (homePage) homePage.hidden = true;
     if (projectPage) projectPage.hidden = false;
     document.body.dataset.view = 'project';
-    document.body.dataset.collection = current.project.category;
-    setActiveCollection(current.project.category);
+    document.body.dataset.collection = 'game';
+    setActiveCollection('game');
     if (selectedProject !== current.project) {
-      document.querySelectorAll('video').forEach((video) => video.pause());
-      renderProject(current.project);
+      document.querySelectorAll('video').forEach(video => video.pause());
+      selectedProject = current.project;
+      renderProject(selectedProject);
+    }
+    // Previously shared /media and /materials links still land at the right place.
+    if (current.tab === 'materials') {
+      jumpToResources();
+    } else {
+      if (current.tab === 'media') currentStage.select(0);
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-    selectedProject = current.project;
-    selectedTab = current.tab;
-    document.querySelectorAll('[data-case-tab]').forEach((button) => {
-      const active = button.dataset.caseTab === selectedTab;
-      button.classList.toggle('active', active);
-      button.setAttribute('aria-selected', String(active));
-      button.tabIndex = active ? 0 : -1;
-    });
-    const activeTab = document.querySelector(`[data-case-tab="${selectedTab}"]`);
-    if ($('#case-panel') && activeTab && activeTab.id) $('#case-panel').setAttribute('aria-labelledby', activeTab.id);
-    renderPanel(selectedProject, selectedTab);
   }
-  const caseTabs = Array.from(document.querySelectorAll('[data-case-tab]'));
-  caseTabs.forEach((button, index) => {
-    button.addEventListener('click', () => { if (selectedProject) navigate(selectedProject.id, button.dataset.caseTab); });
-    button.addEventListener('keydown', (event) => {
-      let next = index;
-      if (event.key === 'ArrowRight') next = (index + 1) % caseTabs.length;
-      else if (event.key === 'ArrowLeft') next = (index - 1 + caseTabs.length) % caseTabs.length;
-      else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = caseTabs.length - 1;
-      else return;
-      event.preventDefault();
-      caseTabs[next].focus({ preventScroll: true });
-      if (selectedProject) navigate(selectedProject.id, caseTabs[next].dataset.caseTab);
-    });
-  });
-  ['#project-previous', '#project-next'].forEach((selector, position) => {
-    const button = $(selector);
-    if (button) button.textContent = position ? '下个项目' : '上个项目';
-    if (button) button.addEventListener('click', () => {
-      if (!selectedProject || !projects.length) return;
-      const index = (projects.indexOf(selectedProject) + (position ? 1 : -1) + projects.length) % projects.length;
-      navigate(projects[index].id, 'materials');
-    });
-  });
   if ($('#home-button')) $('#home-button').addEventListener('click', (event) => {
     event.preventDefault();
     if (location.hash === '#home') renderRoute();
@@ -1128,7 +840,11 @@
       navigate(project.id, 'overview');
       renderRoute();
       window.PortfolioFilm.play($('#film-content'));
-    } else showMedia(project, () => launchVideo(project));
+    } else if (project.category === 'game') {
+      navigate(project.id, 'media');
+      renderRoute();
+      currentStage.play();
+    }
   });
   renderRoute();
 })();

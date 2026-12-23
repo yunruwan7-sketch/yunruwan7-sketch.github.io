@@ -22,11 +22,13 @@
   <link rel="stylesheet" href="./dark-viewers.css?v=bbcd252296a0">
   <link rel="stylesheet" href="./portfolio-atmosphere.css?v=fa179a519f8a">
   <link rel="stylesheet" href="./capabilities.css?v=59b8dc60acd1">
+  <link rel="stylesheet" href="./game-projects.css?v=3f7d13f42647">
+  <script defer src="./game-projects.js?v=5cf9790dbd85"></script>
   <script defer src="./profile.js?v=639728747090"></script>
   <script defer src="./slides-view.js?v=e858738f7975"></script>
   <script defer src="./film-view.js?v=e952f9a38993"></script>
-  <script defer src="./homepage.js?v=bf042f120587"></script>
-  <script defer src="./app.js?v=84684964107a"></script>
+  <script defer src="./homepage.js?v=2909319f45b0"></script>
+  <script defer src="./app.js?v=c244f4597ecb"></script>
   <script defer src="./glass-controls.js?v=40a87d51cc64"></script>
   <script defer src="./portfolio-atmosphere.js?v=fafd712b4d6d"></script>
 </head>
@@ -54,30 +56,33 @@
       <a class="special-back" href="#aigc">返回 AIGC 影像</a>
       <div id="film-content"></div>
     </section>
-    <div id="project-page" class="detail-page page-width" hidden>
-      <nav class="detail-breadcrumb" aria-label="当前位置"><a href="#home">作品首页</a><span aria-hidden="true">/</span><a id="collection-link" href="#games">游戏项目</a><span aria-hidden="true">/</span><span id="breadcrumb-title"></span></nav>
-      <article id="project-view" class="project-view" aria-label="当前作品">
-        <header class="project-heading"><div><p id="project-kicker" class="project-kicker"></p><h1 id="project-title"></h1></div><span id="project-status" class="project-status"></span></header>
-        <p id="project-summary" class="project-summary"></p>
-        <div id="project-actions" class="project-actions" aria-label="作品入口"></div>
-        <div id="case-tabs" class="case-tabs" role="tablist" aria-label="选择作品内容">
-          <button id="tab-overview" data-case-tab="overview" role="tab" aria-selected="true" aria-controls="case-panel">作品介绍</button>
-          <button id="tab-materials" data-case-tab="materials" role="tab" aria-selected="false" aria-controls="resource-browser" tabindex="-1">策划文档</button>
-          <button id="tab-media" data-case-tab="media" role="tab" aria-selected="false" aria-controls="media-view" tabindex="-1">图片与视频</button>
+    <div id="project-page" class="page-width" hidden>
+      <nav class="game-route" aria-label="游戏项目导航">
+        <a id="collection-link" href="#games">游戏项目</a>
+        <div class="game-pager" id="game-pager"></div>
+      </nav>
+      <article id="project-view" aria-labelledby="project-title">
+        <div id="game-intro">
+          <header class="game-heading">
+            <p id="project-kicker"></p>
+            <h1 id="project-title"></h1>
+          </header>
+          <section id="stage-host" aria-label="实机演示与截图"></section>
+          <div class="game-info">
+            <p id="project-summary"></p>
+            <dl id="project-meta"></dl>
+            <div id="project-actions"></div>
+            <p id="game-keys"></p>
+          </div>
         </div>
-        <section id="resource-browser" class="resource-browser" role="tabpanel" aria-labelledby="tab-materials" hidden>
-          <div class="resource-browser-heading"><h2>策划文档</h2><p id="resource-summary" aria-live="polite"></p></div>
-          <div id="resource-filters" class="resource-filters" role="toolbar" aria-label="筛选文档类型"></div>
-          <div id="resource-results" class="resource-results"></div>
+        <section id="case-panel" aria-labelledby="design-title"></section>
+        <section id="resource-browser" tabindex="-1" aria-labelledby="resource-title">
+          <div class="resource-browser-heading"><h2 id="resource-title">策划文档</h2><p id="resource-summary" aria-live="polite"></p></div>
+          <div id="resource-filters" class="resource-filters" role="group" aria-label="筛选文档类型"></div>
+          <div id="resource-results"></div>
         </section>
-        <section id="media-view" class="media-view" role="tabpanel" aria-labelledby="tab-media" hidden>
-          <div id="stage-host" class="stage-host"></div><div id="project-tags" class="project-tags"></div>
-        </section>
-        <section id="case-panel" class="case-panel" role="tabpanel" aria-labelledby="tab-overview"></section>
-        <div id="project-meta" class="project-meta"></div>
       </article>
-      <nav id="related-projects" class="related-projects" aria-label="同类作品" hidden></nav>
-      <a id="back-to-collection" class="back-to-collection" href="#games">返回游戏项目</a>
+      <nav id="related-projects" aria-label="其他游戏项目"></nav>
     </div>
   </main>
 
