@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" fill="none">
+  <defs>
+    <path id="star" d="M0-12C.9-2 2-1 8 0 2 1 .9 2 0 12-1 2-2 1-8 0-2-1-1-2 0-12" fill="#ffe9b2"/>
+    <radialGradient id="halo">
+      <stop stop-color="#ffdda5" stop-opacity=".65"/>
+      <stop offset=".27" stop-color="#ffbc56" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ffb467" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flight" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#ffdc95" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#ffdb95" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#ffeece" stop-opacity="0"/>
+    </linearGradient>
+    <g id="light">
+      <circle r="29" fill="url(#halo)"/>
+      <use href="#star"/>
+    </g>
+  </defs>
+  <g stroke="url(#flight)" stroke-width=".7">
+    <path d="M249 385Q502 370 609 184"/>
+    <path d="M292 394Q475 362 530 297" opacity=".67"/>
+  </g>
+  <use href="#light" transform="translate(441 331) scale(.88) rotate(14)"/>
+  <use href="#light" transform="translate(512 286) scale(.46)"/>
+  <use href="#light" transform="translate(540 129) scale(.68) rotate(-10)"/>
+  <use href="#star" transform="translate(376 368) scale(.43)"/>
+  <use href="#star" transform="translate(566 90) scale(.3)"/>
+  <use href="#star" transform="translate(404 69) scale(.32)"/>
+  <use href="#star" transform="translate(926 209) scale(.52) rotate(16)"/>
+  <g fill="#ffeac0">
+    <circle cx="508" cy="113" r=".9"/><circle cx="610" cy="57" r=".8"/><circle cx="479" cy="181" r=".7"/>
+    <circle cx="517" cy="155" r=".77"/><circle cx="569" cy="143" r="1.45"/><circle cx="579" cy="112" r=".67"/>
+    <circle cx="484" cy="321" r="1.08"/><circle cx="506" cy="263" r=".89"/><circle cx="519" cy="269" r="1.22"/>
+    <circle cx="472" cy="310" r=".85"/><circle cx="474" cy="272" r=".63"/><circle cx="457" cy="342" r=".56"/>
+    <circle cx="428" cy="312" r=".85"/><circle cx="398" cy="343" r="1"/><circle cx="408" cy="361" r=".6"/>
+    <circle cx="332" cy="366" r=".66"/><circle cx="301" cy="383" r="1.05"/><circle cx="358" cy="344" r=".65"/>
+    <circle cx="900" cy="290" r="1.05"/><circle cx="910" cy="311" r=".7"/><circle cx="877" cy="280" r=".7"/>
+  </g>
+</svg>

@@ -5,12 +5,6 @@
   stroke-linejoin: round; vertical-align: middle; pointer-events: none;
 }
 @media screen {
-  .home-showcase-item::after {
-    display:block; background:linear-gradient(180deg,transparent 20%,#0b081442 46%,#110d17bc 80%,#0d0b14ea);
-  }
-  .home-showcase-label { color:#fffaef; text-shadow:0 1px 8px #08050f; gap:9px; }
-  .home-showcase-label strong { font-size:14px; }
-  .home-showcase-number { color:#ffe1b6; }
   /* Keep key art free of in-game interface chrome. */
   .key-art { display:block; position:relative; overflow:hidden; isolation:isolate; }
   .key-art > img { display:block; width:100%; height:100%; object-fit:cover; }
@@ -69,29 +63,29 @@
   #games .home-workflow-description { font-size:14px; }
   #games .home-workflow-evidence { font-size:12px; }
   /* Each game has a full-width illustrated opening and its own palette. */
-  body[data-view="project"] {
+  body:is([data-view="project"],[data-view="home"]) {
     --line:#ffe8e327; --muted:#bdb7c0; --body:#dbd6de; --ink:#fff8f1;
     background:#131218;
   }
-  body[data-view="project"]::before { background:none; }
-  body[data-view="project"] .site-header { background:#131218e8; border-color:#fff1dc16; }
-  body[data-view="project"] .header-inner { min-height:72px; }
-  body[data-view="project"] .main-nav { border:0; background:transparent; box-shadow:none; }
-  body[data-view="project"] .main-nav a {
+  body:is([data-view="project"],[data-view="home"])::before { background:none; }
+  body:is([data-view="project"],[data-view="home"]) .site-header { background:#131218e8; border-color:#fff1dc16; }
+  body:is([data-view="project"],[data-view="home"]) .header-inner { min-height:72px; }
+  body:is([data-view="project"],[data-view="home"]) .main-nav { border:0; background:transparent; box-shadow:none; }
+  body:is([data-view="project"],[data-view="home"]) .main-nav a {
     position:relative; border:none; background:none; box-shadow:none; color:#c6bfca; backdrop-filter:none;
     -webkit-backdrop-filter:none; font-weight:500; text-shadow:none;
   }
-  body[data-view="project"] .main-nav a:is(:hover,[aria-current]) { color:#fff8eb; }
-  body[data-view="project"] .main-nav a::before { display:none; }
-  body[data-view="project"] .main-nav a[aria-current]::after {
+  body:is([data-view="project"],[data-view="home"]) .main-nav a:is(:hover,[aria-current]) { color:#fff8eb; }
+  body:is([data-view="project"],[data-view="home"]) .main-nav a::before { display:none; }
+  body:is([data-view="project"],[data-view="home"]) .main-nav a[aria-current]::after {
     display:block; content:""; position:absolute; inset:auto 34% 1px; height:2px; border-radius:1px; background:#f8d1a3;
   }
-  body[data-view="project"] .header-actions button {
+  body:is([data-view="project"],[data-view="home"]) .header-actions button {
     border:1px solid #ffffff32; border-radius:8px; color:#f5ece6; background:#fff1e509; box-shadow:none; min-height:36px;
   }
-  body[data-view="project"] .header-actions button:hover { border-color:#fff9; }
-  body[data-view="project"] .header-actions button::before, body[data-view="project"] .header-actions button::after { display:none; }
-  body[data-view="project"] #main { overflow:clip; }
+  body:is([data-view="project"],[data-view="home"]) .header-actions button:hover { border-color:#fff9; }
+  body:is([data-view="project"],[data-view="home"]) .header-actions button::before, body:is([data-view="project"],[data-view="home"]) .header-actions button::after { display:none; }
+  body:is([data-view="project"],[data-view="home"]) #main { overflow:clip; }
   #project-page { position:relative; padding-top:0; padding-bottom:14px; }
   #project-page :focus-visible { outline-color:var(--cream); }
   .game-route, .game-pager, #collection-link, .folio-step, .folio-label, .more-heading, .all-games,
@@ -395,9 +389,9 @@
     .shelf-kicker { font-size:12px; }
     #games .home-workflow-description { font-size:13px; }
     .shelf-summary { font-size:14px; }
-    body[data-view="project"] .header-inner { gap:4px; padding-block:9px 4px; }
-    body[data-view="project"] .main-nav { padding:0; }
-    body[data-view="project"] .main-nav a { min-height:37px; }
+    body:is([data-view="project"],[data-view="home"]) .header-inner { gap:4px; padding-block:9px 4px; }
+    body:is([data-view="project"],[data-view="home"]) .main-nav { padding:0; }
+    body:is([data-view="project"],[data-view="home"]) .main-nav a { min-height:37px; }
     #project-page { padding-inline:20px; }
     .game-route { height:56px; margin-bottom:-56px; }
     #collection-link { font-size:13px; gap:8px; }

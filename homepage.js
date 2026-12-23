@@ -55,37 +55,108 @@
 
   const games = window.GamePortfolio;
 
-  function renderHero(data) {
-    const hero = element('header', 'home-hero');
-    const main = element('div', 'home-hero-main');
-    const identity = element('div', 'home-identity');
-    identity.append(element('p', 'home-eyebrow', 'GAME DESIGN PORTFOLIO'));
-    identity.append(element('p', 'home-author', (data.name || '万韵如') + ' · ' + (data.focus || '系统／玩法方向')));
-    const heading = element('h1', 'home-title');
-    heading.append(element('span', 'home-title-line', '游戏策划'), element('span', 'home-title-line home-title-accent', '作品集'));
-    identity.append(heading);
-    main.append(identity);
-    const showcase = element('nav', 'home-showcase');
-    showcase.setAttribute('aria-label', '游戏作品预览');
-    games.order.forEach(function (id, index) {
-      const project = (data.projects || []).find(function (item) { return item.id === id; });
-      if (!project || !project.coverImage) return;
-      const item = link('', '#work/' + id + '/overview', 'home-showcase-item home-showcase-' + id);
-      item.setAttribute('aria-label', '查看' + project.title);
-      item.append(image(id === 'band-rhythm' ? project.gallery[0].src : games.art(project), '', 'home-showcase-image', true));
-      const label = element('span', 'home-showcase-label');
-      label.append(element('span', 'home-showcase-number', '0' + (index + 1)), element('strong', '', project.title));
-      item.append(label);
-      showcase.append(item);
+  function renderHero(data, projects) {
+    const hero = element('header', 'portfolio-opening');
+    const main = element('div', 'opening-stage');
+    const identity = element('div', 'opening-copy');
+    const byline = element('p', 'opening-byline');
+    byline.append(element('strong', '', data.name), element('span', '', '系统与玩法策划'));
+    const title = element('h1', 'opening-title');
+    title.append('游戏策划', element('span', '', '作品集'));
+    const bio = element('p', 'opening-bio');
+    bio.append('我在巨人网络《名将杀》项目组实习。', element('br'), '平时用 Unity 和 Godot 做游戏。');
+    const browse = link('浏览游戏项目', '#games', 'opening-browse');
+    browse.append(games.icon('arrow'));
+    identity.append(byline, title, bio, browse);
+    const art = element('div', 'opening-scenes');
+    art.setAttribute('aria-hidden', 'true');
+    const focus = element('div', 'opening-focus');
+    const plaque = link('', '#games', 'opening-feature');
+    const plaqueTitle = element('span');
+    plaqueTitle.setAttribute('aria-live', 'polite');
+    plaque.append(plaqueTitle, games.icon('arrow'));
+    const rail = element('nav', 'opening-rail');
+    rail.setAttribute('aria-label', '游戏作品预览');
+    const featured = ['sheep-castle', ...games.order.filter(id => id !== 'sheep-castle')]
+      .map(id => projects.get(id)).filter(Boolean);
+    let active = 0;
+    const items = featured.map((project, i) => {
+      const scene = games.artwork(project, 'opening-scene', i === 0);
+      scene.dataset.game = project.id;
+      art.append(scene);
+      const entry = link('', '#work/' + project.id + '/overview', 'opening-link');
+      entry.dataset.game = project.id;
+      entry.setAttribute('aria-label', '查看' + project.title);
+      const emblem = element('span', 'opening-mark');
+      emblem.append(games.icon(games.catalogue[project.id].emblem));
+      const caption = element('span', 'opening-name', games.name(project));
+      entry.append(emblem, caption, games.icon('arrow'));
+      entry.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'mouse') show(i);
+      });
+      entry.addEventListener('focus', () => show(i));
+      entry.addEventListener('keydown', e => {
+        const moves = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: featured.length - 1 };
+        if (!(e.key in moves)) return;
+        e.preventDefault();
+        items[(moves[e.key] + items.length) % items.length].entry.focus();
+      });
+      rail.append(entry);
+      return { scene, entry };
     });
-    main.append(showcase);
-    hero.append(main);
+    function show(index) {
+      if (!featured.length) return;
+      active = (index + featured.length) % featured.length;
+      const current = featured[active];
+      hero.dataset.game = current.id;
+      items.forEach(({scene, entry}, i) => {
+        scene.classList.toggle('featured', i === active);
+        entry.classList.toggle('featured', i === active);
+      });
+      plaque.href = items[active].entry.href;
+      plaqueTitle.textContent = games.name(current);
+      plaque.setAttribute('aria-label', '查看' + current.title + '项目详情');
+    }
+    function turn(delta) {
+      const button = element('button', 'opening-turn');
+      button.type = 'button';
+      button.setAttribute('aria-label', delta < 0 ? '预览上一款游戏' : '预览下一款游戏');
+      button.append(games.icon(delta < 0 ? 'left' : 'right'));
+      button.addEventListener('click', () => show(active + delta));
+      return button;
+    }
+    let start;
+    main.addEventListener('touchcancel', () => { start = null; }, { passive: true });
+    main.addEventListener('touchstart', e => {
+      start = e.touches.length === 1 ? e.touches[0] : null;
+    }, { passive: true });
+    main.addEventListener('touchend', e => {
+      if (!start) return;
+      const end = e.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(end.clientY - start.clientY) * 1.5) {
+        show(active + (dx < 0 ? 1 : -1));
+      }
+      start = null;
+    }, { passive: true });
+    if (featured.length) {
+      focus.append(turn(-1), plaque, turn(1));
+      show(0);
+    }
+    main.append(art, identity, focus);
+    hero.append(main, rail);
+    return hero;
+  }
+
+  function renderBackground(data) {
     const introduction = element('div', 'home-introduction');
     if (data.introHighlights && data.introHighlights.length) {
       const highlights = element('ul', 'home-highlights');
       data.introHighlights.forEach(function (highlight, index) {
         const item = element('li', 'home-highlight');
-        item.append(element('span', 'home-highlight-index', '0' + (index + 1)));
+        const mark = element('span', 'home-highlight-index');
+        mark.append(games.icon(['role', 'game', 'keys'][index] || 'note'));
+        item.append(mark);
         item.append(element('strong', 'home-highlight-title', highlight.title));
         item.append(element('p', 'home-highlight-text', highlight.text));
         highlights.append(item);
@@ -94,8 +165,7 @@
     } else if (data.intro) {
       introduction.append(element('p', 'home-intro', data.intro));
     }
-    hero.append(introduction);
-    return hero;
+    return introduction;
   }
 
   function renderGameCard(project) {
@@ -145,7 +215,7 @@
 
   function renderWorkflow(data) {
     const workflow = element('section', 'home-workflow');
-    const title = element('h3', 'home-workflow-title', '从设计方案，到可玩的原型');
+    const title = element('h3', 'home-workflow-title', '项目中我做了什么');
     title.id = 'workflow-title';
     workflow.setAttribute('aria-labelledby', title.id);
     workflow.append(title);
@@ -217,7 +287,7 @@
   function renderAigc(project) {
     const section = element('section', 'home-section home-aigc');
     section.id = 'aigc';
-    section.append(sectionHeading('AIGC 影像', '从文字、分镜，到影像。', '03', 'MOVING IMAGE'));
+    section.append(sectionHeading('AIGC 影像', '', '03', 'MOVING IMAGE'));
     section.append(window.PortfolioFilm.create(project, { headingLevel: 3 }));
     return section;
   }
@@ -226,7 +296,7 @@
     const section = element('section', 'home-section home-capabilities');
     section.id = 'capabilities';
     section.setAttribute('aria-labelledby', 'capabilities-title');
-    const heading = sectionHeading('辅助策划的制作能力', '工具对应具体工作与产出。');
+    const heading = sectionHeading('工具与实践', '', '04', 'TOOLKIT');
     heading.querySelector('h2').id = 'capabilities-title';
     section.append(heading);
     const list = element('div', 'home-capability-list');
@@ -236,7 +306,7 @@
       name.append(element('h3', '', skill.title), element('p', 'home-capability-tools', skill.tools));
       const copy = element('div', 'home-capability-copy');
       copy.append(element('p', 'home-capability-application', skill.application));
-      copy.append(element('p', 'home-capability-evidence', '对应产出：' + skill.evidence));
+      copy.append(element('p', 'home-capability-evidence', skill.evidence));
       row.append(name, copy);
       list.append(row);
     });
@@ -252,7 +322,7 @@
       return [project.id, project];
     }));
     const page = element('div', 'home-page');
-    page.append(renderHero(data), renderGames(projects, data));
+    page.append(renderHero(data, projects), renderBackground(data), renderGames(projects, data));
     if (projects.has('sanhuan-analysis')) page.append(renderAnalysis(projects.get('sanhuan-analysis')));
     if (projects.has('aruna-story')) page.append(renderAigc(projects.get('aruna-story')));
     if (data.skillApplications && data.skillApplications.length) page.append(renderCapabilities(data));
