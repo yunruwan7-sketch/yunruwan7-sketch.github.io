@@ -10,16 +10,16 @@ window.PORTFOLIO_DATA = {
   "intro": "本硕211，曾赴匈牙利交流；现于巨人网络实习，持续参与游戏创作。",
   "introHighlights": [
     {
-      "title": "本硕211 · 海外交流",
-      "text": "暨南大学硕士在读，石河子大学本科；\n赴匈牙利交流学习。"
+      "title": "本硕 211 · 海外交流",
+      "text": "暨南大学硕士在读，石河子大学本科，曾赴匈牙利交流。"
     },
     {
-      "title": "游戏策划 · 编导经历",
-      "text": "巨人网络《名将杀》系统策划实习；\n另有唯品会编导、央视导演组实习经历。"
+      "title": "编导经历",
+      "text": "唯品会编导实习、央视《湾区诗会》导演组实习。"
     },
     {
-      "title": "开发引擎 · AIGC工具",
-      "text": "参与多次gamejam，负责玩法系统交互设计与原型验证；\n同时熟练AIGC创作和Vibecoding。"
+      "title": "游戏开发",
+      "text": "Game Jam 主策，用 Unity 和 Godot 验证玩法。"
     }
   ],
   "email": "2861127300@qq.com",
@@ -28,46 +28,21 @@ window.PORTFOLIO_DATA = {
   "itchUrl": "https://manunyeo.itch.io/",
   "resumePdf": "./assets/resume.pdf?v=9ebbaef360ee",
   "resumePreview": "./assets/resume-preview.png?v=fc7039ddf0a1",
-  "developmentWorkflow": [
-    {
-      "title": "玩法与规则",
-      "description": "定义核心循环、操作条件、状态分支与异常处理。",
-      "evidence": "《逃离女巫城堡》 · 镜中机关与房间回访"
-    },
-    {
-      "title": "配置与数值",
-      "description": "整理资源产耗、配方与结算规则，形成可执行配置。",
-      "evidence": "《工位绿洲》 · 21组配方、3项资源"
-    },
-    {
-      "title": "需求与协作",
-      "description": "输出界面与交互说明，拆分程序、美术及音频需求。",
-      "evidence": "《失序乐章》 · 战斗UI与需求标注"
-    },
-    {
-      "title": "原型、代码与交付",
-      "description": "参与 Unity C#／Godot GDScript 交互逻辑、配置接入与调试，并根据试玩结果修正流程、反馈与任务提示。",
-      "evidence": "调查册、对话交互、任务引导与跑酷解谜原型"
-    }
-  ],
   "skillApplications": [
     {
       "title": "规则与数值",
       "tools": "XMind · Excel · XLOOKUP",
-      "application": "梳理系统流程与状态关系，维护配置表，试算资源产耗与战斗数值。",
-      "evidence": "配方与资源配置、音符消耗、Boss血量方案"
+      "evidence": "天气瓶配方表、音符消耗与 Boss 血量试算"
     },
     {
       "title": "界面与原型",
       "tools": "Figma · Unity C# · Godot · Git",
-      "application": "输出界面与交互标注，参与2D原型、交互逻辑、配置接入和调试，将设计规则落到 Demo。",
-      "evidence": "调查册与任务引导、战斗UI、合成与跑酷解谜原型"
+      "evidence": "调查册、任务引导、战斗界面与跑酷原型"
     },
     {
       "title": "内容与表达",
       "tools": "脚本分镜 · PR · Liblib AI · ComfyUI",
-      "application": "用分镜表达叙事与镜头，用剪辑呈现玩法；编排AIGC视觉工作流，辅助制作素材与音效。",
-      "evidence": "《阿鲁纳东巴画奇遇》、Demo演示与音效素材"
+      "evidence": "《阿鲁纳东巴画奇遇》、游戏演示与音效"
     }
   ],
   "skills": [
@@ -149,10 +124,10 @@ window.PORTFOLIO_DATA = {
       "period": "2026.09",
       "team": "Global Game Jam",
       "role": "主策 · 资源与养成",
-      "summary": "玩家组合自然元素与事件道具生成天气瓶，并通过调整阳光、水分和养分，在单局内培育不同形态的植物。",
-      "coreDesign": "自然元素常驻，方便试配。办公事件逐步投放情绪元素，让玩家解锁新的天气瓶配方。",
+      "summary": "用天气瓶调节阳光、水分和养分，培育不同形态的植物。",
+      "coreDesign": "植物形态取决于水分停留最久的区间。收集册用剪影标出未解锁的形态。",
       "contributions": [
-        "设计自然元素互配、与情绪元素混配两类配方，按水分停留最久的区间决定植物形态，用收集册剪影引导复玩。"
+        "设计 21 组配方，配置 3 项资源。自然元素随时可用，情绪元素通过办公事件解锁。"
       ],
       "validation": [],
       "tags": [
@@ -171,26 +146,26 @@ window.PORTFOLIO_DATA = {
         {
           "src": "./assets/work/oasis-title.jpg",
           "alt": "工位绿洲主界面实机截图",
-          "caption": "主界面 · itch.io 网页版",
+          "caption": "主界面",
           "type": "screenshot",
           "sourcePage": "https://manunyeo.itch.io/wan1"
         },
         {
           "src": "./assets/work/oasis-gameplay.jpg",
           "alt": "工位绿洲元素合成与植物养成实机截图",
-          "caption": "元素合成与植物养成 · itch.io 网页版",
+          "caption": "天气瓶合成与植物养护",
           "type": "screenshot",
           "sourcePage": "https://manunyeo.itch.io/wan1"
         }
       ],
-      "playInstructions": "进入 itch.io 后点击 Run game，加载完成后点击“开始游戏”。",
       "resources": [
         {
           "id": "design",
           "title": "工位绿洲游戏设计文档.pdf",
           "group": "策划",
           "kind": "document",
-          "url": "https://ncntqap2jt5p.feishu.cn/wiki/PQnWwlMrqibiAUkjvuRcyljrnwc"
+          "url": "https://ncntqap2jt5p.feishu.cn/wiki/PQnWwlMrqibiAUkjvuRcyljrnwc",
+          "shortTitle": "《工位绿洲》游戏设计文档.pdf"
         }
       ],
       "documentLabel": "打开策划原文",
@@ -202,7 +177,7 @@ window.PORTFOLIO_DATA = {
       "videoPoster": "./assets/work/oasis-demo-poster.jpg",
       "eventLabel": "Global Game Jam",
       "eventPeriod": "2026.09.04—09.06",
-      "eventBackground": "在 Global Game Jam 中国合作赛事中用 48 小时完成团队原型。",
+      "eventBackground": "团队用 48 小时完成原型。",
       "eventSourceUrl": "https://globalgamejam.org/zh-hans/node/1993"
     },
     {
@@ -214,10 +189,10 @@ window.PORTFOLIO_DATA = {
       "period": "2026.09—10",
       "team": "2026 TapTap「聚光灯21天游戏创作挑战」",
       "role": "主策 · 战斗与数值",
-      "summary": "玩家踩着节拍在棋盘上走位，拾取音符，选择主动进攻或反弹来袭的攻击，在曲终前击败 Boss。",
-      "coreDesign": "按普通路线的音符供给和有效攻击拍数倒推 Boss 血量，让玩家漏拍后仍有机会在曲末高潮取胜。",
+      "summary": "踩着节拍移动，拾取音符发动攻击，或反弹对手的招式，在曲终前击败 Boss。",
+      "coreDesign": "先按常规路线的音符数量和攻击拍数估算伤害。为了给漏拍留出余地，初测时把 Boss 血量设为全 Good 伤害的 85%。",
       "contributions": [
-        "编排 Boss 预警与攻击节奏，以全 Good 预计伤害的 85% 设定初测血量。"
+        "编排 Boss 的预警与攻击节奏，设计战斗界面，标注交互需求。"
       ],
       "validation": [
         "原案保留首关数值、资源可达性和操作判定的试玩校准项。"
@@ -238,21 +213,21 @@ window.PORTFOLIO_DATA = {
         {
           "src": "./assets/work/band-title-taptap.jpg",
           "alt": "失序乐章主界面实机截图",
-          "caption": "主界面 · TapTap 作品图集",
+          "caption": "主界面",
           "type": "screenshot",
           "sourcePage": "https://www.taptap.cn/app/987871"
         },
         {
           "src": "./assets/work/band-gameplay-taptap.jpg",
           "alt": "失序乐章节奏战斗实机截图",
-          "caption": "战斗界面 · TapTap 作品图集",
+          "caption": "战斗界面",
           "type": "screenshot",
           "sourcePage": "https://www.taptap.cn/app/987871"
         },
         {
           "src": "./assets/work/band-defeat-taptap.jpg",
           "alt": "失序乐章失败结算实机截图",
-          "caption": "失败结算 · TapTap 作品图集",
+          "caption": "失败结算",
           "type": "screenshot",
           "sourcePage": "https://www.taptap.cn/app/987871"
         }
@@ -265,7 +240,8 @@ window.PORTFOLIO_DATA = {
           "title": "Taptap聚光灯《失序乐章》策划案",
           "group": "策划",
           "kind": "document",
-          "url": "https://my.feishu.cn/wiki/KbhtwcRzUimaVZkUIvxcKwDTnfd"
+          "url": "https://my.feishu.cn/wiki/KbhtwcRzUimaVZkUIvxcKwDTnfd",
+          "shortTitle": "《失序乐章》策划案"
         },
         {
           "id": "program-requirements",
@@ -273,14 +249,16 @@ window.PORTFOLIO_DATA = {
           "group": "程序",
           "kind": "document",
           "url": "https://ncntqap2jt5p.feishu.cn/wiki/CshNwFdo9i1CnakWTSFcFuxCnCe",
-          "description": "原文修改于9月26日。"
+          "description": "原文修改于9月26日。",
+          "shortTitle": "程序需求"
         },
         {
           "id": "art-requirements",
           "title": "TapTap Game Jam 音游｜美术需求",
           "group": "美术",
           "kind": "document",
-          "url": "https://ncntqap2jt5p.feishu.cn/wiki/Qe9bwdqMXixz3WkooA2cMBaTnTc"
+          "url": "https://ncntqap2jt5p.feishu.cn/wiki/Qe9bwdqMXixz3WkooA2cMBaTnTc",
+          "shortTitle": "美术需求"
         },
         {
           "id": "audio-requirements",
@@ -288,33 +266,35 @@ window.PORTFOLIO_DATA = {
           "group": "音频",
           "kind": "document",
           "url": "https://ncntqap2jt5p.feishu.cn/wiki/VKoqwKnPxi4dytkuFb7cu6mqnZc",
-          "description": "原文修改于9月26日。"
+          "description": "原文修改于9月26日。",
+          "shortTitle": "音频需求"
         },
         {
           "id": "art-folder",
           "title": "美术",
           "group": "美术",
           "kind": "folder",
-          "url": "https://my.feishu.cn/drive/folder/UIHkf6EvalvXyDd8z8scAq0NnHe"
+          "url": "https://my.feishu.cn/drive/folder/UIHkf6EvalvXyDd8z8scAq0NnHe",
+          "shortTitle": "美术文件夹"
         },
         {
           "id": "audio-folder",
           "title": "音频",
           "group": "音频",
           "kind": "folder",
-          "url": "https://my.feishu.cn/drive/folder/PzgNfIV6cl1UNrdiXHZcpItjnNg"
+          "url": "https://my.feishu.cn/drive/folder/PzgNfIV6cl1UNrdiXHZcpItjnNg",
+          "shortTitle": "音频文件夹"
         }
       ],
       "mediaStatus": "ready",
       "coverAlt": "失序乐章作品封面",
       "coverCaption": "",
       "playLabel": "TapTap PC 试玩",
-      "playInstructions": "前往 TapTap 项目页，通过 PC 客户端试玩 Demo。",
       "roleLabel": "我的职责",
       "contributionTitle": "我的职责",
       "eventLabel": "TapTap 聚光灯21天游戏创作挑战",
       "eventPeriod": "2026.10.01—10.21",
-      "eventBackground": "围绕「涌现」主题创作，10 月 22 日上线 TapTap。",
+      "eventBackground": "主题「涌现」，10 月 22 日上线 TapTap。",
       "eventSourceUrl": "https://www.taptap.cn/moment/842437352541388887?group_id=792849",
       "reelPageUrl": "https://www.taptap.cn/app/987871?os=pc",
       "reelDuration": "01:03",
@@ -333,11 +313,11 @@ window.PORTFOLIO_DATA = {
       "role": "主策 · 系统与分支设计",
       "contributionTitle": "设计与验证",
       "featured": true,
-      "summary": "玩家扮演车尾的维修工，意外得知列车将在午夜爆炸，用 A、D 键穿行车厢，按 F 搜查物品、询问工友，通过拼合纸条等小游戏寻找自救的办法。",
-      "coreDesign": "物品栏记录持有的道具，调查册保留已知线索，让玩家放回物证后仍可推理。成就与结局统一收藏，跨周目保留。",
+      "summary": "列车将在午夜爆炸。维修工得拼回碎纸，核对工友的证言，决定夜里的行动路线。",
+      "coreDesign": "物证放回原处后，调查册仍保留线索，方便玩家对照证言。成就和结局跨周目保留。",
       "contributions": [
-        "用 XMind 梳理分支前置与互斥条件，分开判定行动截止和结局结算。",
-        "用画圈密封、拼合碎纸穿插多步推理，平衡挑战与舒适，维持心流。"
+        "用 XMind 梳理剧情分支和 4 种结局的触发条件。",
+        "设计画圈密封、拼合碎纸等解谜操作。"
       ],
       "validation": [
         "在 Unity 中跑通白天调查与夜间行动，验证全部 4 种结局、场景交互及存档恢复。"
@@ -349,25 +329,24 @@ window.PORTFOLIO_DATA = {
       ],
       "playUrl": "./play/train-rescue/",
       "playLabel": "在线试玩",
-      "playInstructions": "建议使用电脑键盘和鼠标游玩。",
+      "playInstructions": "A、D 移动，F 搜查或交谈。",
       "showDemoOnResume": true,
       "reelUrl": "./assets/video/train-rescue-gameplay.mp4",
       "reelTitle": "演示视频",
       "reelDuration": "10:09",
-      "reelNote": "完整实机录屏，展示配电柜解谜、车厢调查，以及白天和夜晚的三条行动路线。",
       "sourceUrl": "https://github.com/zdz10124-dev/LeihoGamejam2026",
       "downloadUrl": "",
       "gallery": [
         {
           "src": "./assets/work/train-interaction-gameplay.png",
           "alt": "工作区实机画面，左上显示任务，右上显示时间，金边标出当前交互目标",
-          "caption": "工作区实机 · 任务提示、时钟与单目标高亮",
+          "caption": "工作区 · 交互提示",
           "type": "screenshot"
         },
         {
           "src": "./assets/work/train-investigation-gameplay.png",
           "alt": "双页调查册实机画面，左页是证言关键词，右页是寄件配对",
-          "caption": "调查册实机 · 证言与寄件配对",
+          "caption": "调查册 · 证言与寄件",
           "type": "screenshot"
         }
       ],
@@ -399,7 +378,8 @@ window.PORTFOLIO_DATA = {
           "title": "网易雷火gamejam脑暴",
           "group": "策划",
           "kind": "document",
-          "url": "https://ncntqap2jt5p.feishu.cn/wiki/MtwcwxB9ziBJDgk4K8rccjfpnFf"
+          "url": "https://ncntqap2jt5p.feishu.cn/wiki/MtwcwxB9ziBJDgk4K8rccjfpnFf",
+          "shortTitle": "网易雷火 Game Jam 脑暴记录"
         },
         {
           "id": "art-requirements",
@@ -427,7 +407,8 @@ window.PORTFOLIO_DATA = {
           "title": "音频",
           "group": "音频",
           "kind": "folder",
-          "url": "https://ncntqap2jt5p.feishu.cn/drive/folder/BitlfZNPalZB00d9AHMcoKynnme"
+          "url": "https://ncntqap2jt5p.feishu.cn/drive/folder/BitlfZNPalZB00d9AHMcoKynnme",
+          "shortTitle": "音频文件夹"
         }
       ],
       "mediaStatus": "available",
@@ -445,11 +426,11 @@ window.PORTFOLIO_DATA = {
       "roleLabel": "我的职责",
       "role": "主策 · 关卡设计与 3D 原型制作",
       "contributionTitle": "我的职责",
-      "summary": "卧室的楼梯门上了锁，钥匙却在厨房的魔镜里。小羊得躲开女巫的追击，和自己的倒影一起踩开机关。",
-      "coreDesign": "进镜后只对调上下键，画面保持正向，玩家还能看清前方的障碍。遇到两块必须同时踩下的踏板时，刚才走过的路线就派上了用场。倒影会重走一遍，玩家就能改道去踩另一块。",
+      "summary": "卧室的楼梯门上了锁。小羊得躲开女巫，回到厨房的魔镜里找钥匙。",
+      "coreDesign": "倒影按小羊上一次的路线踩住一块踏板，小羊改道去踩另一块。两块踏板同时受压，机关才会开启。",
       "contributions": [
-        "设计城堡里八个房间的路线、机关和回访条件，用分格漫画在卧室门口交代钥匙的下落。",
-        "用 Unity 搭建三条跑道，借助 Codex 编写镜头切换逻辑。女巫出手时切到正面，肖像翻廊起跳时切到侧面，落回平地后恢复跟拍。"
+        "设计 8 个房间的路线、机关和回访条件，用卧室里的分格漫画提示钥匙的位置。",
+        "用 Unity 搭建三条跑道，借助 Codex 实现镜头切换。女巫攻击时切正面，肖像翻廊起跳时切侧面，落地后恢复跟拍。"
       ],
       "validation": [
         "从新存档跑通厨房、卧室和镜中厨房，检查玩家在岔路停下、回到地图、失败重试后，能否继续找到魔镜。"
@@ -469,37 +450,37 @@ window.PORTFOLIO_DATA = {
         {
           "src": "./assets/work/castle-3d-chase.webp",
           "alt": "女巫向其中两条跑道发射火球，小羊从空出的左侧闪过",
-          "caption": "女巫连射时，正面的镜头让人看清火球落在哪两条路上。",
+          "caption": "女巫连射",
           "type": "screenshot"
         },
         {
           "src": "./assets/work/castle-3d-fork.webp",
           "alt": "厨房的岔路口停下等待玩家选择左侧或右侧",
-          "caption": "到岔路口再决定方向，选好路线才继续跑。",
+          "caption": "岔路选向",
           "type": "screenshot"
         },
         {
           "src": "./assets/work/castle-3d-comic.webp",
           "alt": "卧室里上锁的楼梯门和指向厨房魔镜的分格漫画",
-          "caption": "卧室的门锁住了，钥匙却在厨房的魔镜里。",
+          "caption": "卧室过场漫画",
           "type": "screenshot"
         },
         {
           "src": "./assets/work/castle-3d-map.webp",
           "alt": "城堡横切面上，卧室和厨房亮着，其余房间还带锁",
-          "caption": "点亮的房间可以回访。先让小羊跑到厨房，再点一次进门。",
+          "caption": "城堡地图 · 房间回访",
           "type": "screenshot"
         },
         {
           "src": "./assets/work/castle-3d-mirror.webp",
           "alt": "小羊站在镜中厨房的蓝色跑道上",
-          "caption": "镜中厨房保持画面正向。按 ↓ 跳跃，按 ↑ 收身。",
+          "caption": "镜中厨房 · 上下键互换",
           "type": "screenshot"
         },
         {
           "src": "./assets/work/castle-3d-stairs.webp",
           "alt": "小羊从肖像翻廊的低台跳向高处的画框",
-          "caption": "肖像翻廊的踏板会触发连跳，侧面能看清落脚点。",
+          "caption": "肖像翻廊 · 侧视连跳",
           "type": "screenshot"
         }
       ],
@@ -541,16 +522,14 @@ window.PORTFOLIO_DATA = {
       "mediaStatus": "available",
       "coverPending": false,
       "eventLabel": "thatgamejam · 3D 版",
-      "eventBackground": "初版由团队在两周的 thatgamejam 期间完成。之后我沿用原画和故事，为 3D 版重做了跑道、追逐和镜中机关。",
+      "eventBackground": "团队用两周完成初版。我沿用原画和故事，重做了 3D 跑道、追逐和镜中机关。",
       "eventSourceUrl": "https://thatgamecompany.com/thatgamecompany-launches-thatgamejam-a-new-game-jam-focused-on-creativity-and-emotion/",
       "coverAlt": "小羊冲向透出金色灯光的门，女巫的影子落在身后",
       "coverCaption": "《逃离女巫城堡》主界面原画",
       "reelTitle": "实机演示",
       "reelActionLabel": "观看实机演示",
       "reelDuration": "00:34",
-      "reelNote": "在卧室躲开女巫的连射，沿岔路捡起信件。最后一段是肖像翻廊，镜头随小羊起跳转到侧面。",
       "videoPoster": "./assets/work/castle-3d-chase.webp",
-      "designGoal": "跑酷时，玩家习惯一直往前。于是我把楼梯门和钥匙放在两个房间。第一次经过厨房时，玩家也许只瞥了魔镜一眼。到了卧室，看到漫画里那把钥匙，他们还能想起那面镜子吗？",
       "showDemoOnResume": true
     },
     {

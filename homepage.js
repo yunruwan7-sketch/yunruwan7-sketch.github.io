@@ -36,13 +36,11 @@
     return node;
   }
 
-  function sectionHeading(title, description, index, english) {
+  function sectionHeading(title, index) {
     const header = element('header', 'home-section-heading');
-    const titleGroup = element('div', 'home-section-heading-copy');
-    if (index) titleGroup.append(element('p', 'home-section-index', index + ' / ' + english));
-    titleGroup.append(element('h2', 'home-section-title', title));
-    header.append(titleGroup);
-    if (description) header.append(element('p', 'home-section-description', description));
+    const number = element('span', 'home-section-index', index);
+    number.setAttribute('aria-hidden', 'true');
+    header.append(number, element('h2', 'home-section-title', title));
     return header;
   }
 
@@ -63,8 +61,8 @@
     byline.append(element('strong', '', data.name), element('span', '', '系统与玩法策划'));
     const title = element('h1', 'opening-title');
     title.append('游戏策划', element('span', '', '作品集'));
-    const bio = element('p', 'opening-bio');
-    bio.append('我在巨人网络《名将杀》项目组实习。', element('br'), '平时用 Unity 和 Godot 做游戏。');
+    const role = data.experience?.[0];
+    const bio = element('p', 'opening-bio', role ? [role.organization, role.title].filter(Boolean).join(' · ') : '');
     const browse = link('浏览游戏项目', '#games', 'opening-browse');
     browse.append(games.icon('arrow'));
     identity.append(byline, title, bio, browse);
@@ -213,47 +211,26 @@
     return card;
   }
 
-  function renderWorkflow(data) {
-    const workflow = element('section', 'home-workflow');
-    const title = element('h3', 'home-workflow-title', '项目中我做了什么');
-    title.id = 'workflow-title';
-    workflow.setAttribute('aria-labelledby', title.id);
-    workflow.append(title);
-    const steps = element('ol', 'home-workflow-steps');
-    (data.developmentWorkflow || []).forEach(function (step, index) {
-      const item = element('li', 'home-workflow-step');
-      item.append(element('span', 'home-workflow-index', '0' + (index + 1)));
-      item.append(element('h4', '', step.title));
-      item.append(element('p', 'home-workflow-description', step.description));
-      item.append(element('p', 'home-workflow-evidence', step.evidence));
-      steps.append(item);
-    });
-    workflow.append(steps);
-    return workflow;
-  }
-
-  function renderGames(projects, data) {
+  function renderGames(projects) {
     const section = element('section', 'home-section home-games');
     section.id = 'games';
-    section.append(sectionHeading('游戏项目', '', '01', 'GAME PROJECTS'));
+    section.append(sectionHeading('游戏项目', '01'));
     const grid = element('div', 'home-games-grid');
     games.order.forEach(function (id) {
       if (projects.has(id)) grid.append(renderGameCard(projects.get(id)));
     });
     section.append(grid);
-    if (data.developmentWorkflow && data.developmentWorkflow.length) section.append(renderWorkflow(data));
     return section;
   }
 
   function renderAnalysis(project) {
     const section = element('section', 'home-section home-analysis');
     section.id = 'analysis';
-    section.append(sectionHeading('游戏拆解', '', '02', 'DESIGN ANALYSIS'));
+    section.append(sectionHeading('游戏拆解', '02'));
     const panel = element('article', 'home-analysis-panel');
     const copy = element('div', 'home-analysis-copy');
     copy.append(element('p', 'home-eyebrow', '独立拆解 · 42页报告'));
     copy.append(element('h3', 'home-analysis-title', '《三国志幻想大陆2：枭之歌》'));
-    copy.append(element('p', 'home-analysis-summary', project.summary));
     const systems = element('div', 'home-analysis-systems');
     (project.analysisHighlights || []).forEach(function (highlight) {
       const system = element('section', 'home-analysis-system');
@@ -273,7 +250,7 @@
     copy.append(link('阅读拆解', '#work/' + project.id + '/overview', 'home-button home-button-primary'));
     panel.append(copy);
     const pages = element('div', 'home-analysis-pages');
-    pages.append(figure('./assets/work/sanhuan-cover.jpg', '三国志幻想大陆2枭之歌拆解原报告第1页封面，保留完整标题',
+    pages.append(figure('./assets/work/sanhuan-cover.jpg', '《三国志幻想大陆2：枭之歌》拆解报告封面',
       '报告封面', 'home-report-page home-report-cover'));
     pages.append(figure('./assets/documents/sanhuan-pages/page-10.webp', '战斗系统拆解 · 原报告第10页',
       '战斗系统 · 第10页', 'home-report-page'));
@@ -287,7 +264,7 @@
   function renderAigc(project) {
     const section = element('section', 'home-section home-aigc');
     section.id = 'aigc';
-    section.append(sectionHeading('AIGC 影像', '', '03', 'MOVING IMAGE'));
+    section.append(sectionHeading('AIGC 影像', '03'));
     section.append(window.PortfolioFilm.create(project, { headingLevel: 3 }));
     return section;
   }
@@ -296,7 +273,7 @@
     const section = element('section', 'home-section home-capabilities');
     section.id = 'capabilities';
     section.setAttribute('aria-labelledby', 'capabilities-title');
-    const heading = sectionHeading('工具与实践', '', '04', 'TOOLKIT');
+    const heading = sectionHeading('工具与实践', '04');
     heading.querySelector('h2').id = 'capabilities-title';
     section.append(heading);
     const list = element('div', 'home-capability-list');
@@ -304,10 +281,7 @@
       const row = element('article', 'home-capability');
       const name = element('div', 'home-capability-name');
       name.append(element('h3', '', skill.title), element('p', 'home-capability-tools', skill.tools));
-      const copy = element('div', 'home-capability-copy');
-      copy.append(element('p', 'home-capability-application', skill.application));
-      copy.append(element('p', 'home-capability-evidence', skill.evidence));
-      row.append(name, copy);
+      row.append(name, element('p', 'home-capability-evidence', skill.evidence));
       list.append(row);
     });
     section.append(list);
@@ -322,7 +296,7 @@
       return [project.id, project];
     }));
     const page = element('div', 'home-page');
-    page.append(renderHero(data, projects), renderBackground(data), renderGames(projects, data));
+    page.append(renderHero(data, projects), renderBackground(data), renderGames(projects));
     if (projects.has('sanhuan-analysis')) page.append(renderAnalysis(projects.get('sanhuan-analysis')));
     if (projects.has('aruna-story')) page.append(renderAigc(projects.get('aruna-story')));
     if (data.skillApplications && data.skillApplications.length) page.append(renderCapabilities(data));

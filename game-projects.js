@@ -4,12 +4,9 @@
   const catalogue = {
     'train-rescue': {
       genre: '悬疑解谜', art: 'folio-carriage.webp', emblem: 'clock',
-      blurb: '列车将在午夜爆炸。穿过一节节车厢，把工友的证言和手里的物证拼在一起，找到活下去的办法。',
+      blurb: '在列车爆炸前，核对证言和物证，找到逃生路线。',
       award: '最佳潜力奖 · 第四名', event: '第十届网易雷火 MAKERS 游戏开发大赛',
-      controls: 'A、D 穿行车厢，F 搜查物品或询问工友。建议用电脑键盘和鼠标游玩。',
-      synopsis: '午夜，列车就会爆炸。你是车尾的维修工，得在时间耗尽前搜查车厢、拼回被撕碎的纸条，把工友的证言和找到的线索对上。',
-      question: '放回物证，线索还在吗？',
-      lead: '维修工可以把物品放回原处。可如果连调查记录也跟着消失，玩家就得再跑一趟车厢，才能对照刚才看过的证言。',
+      featureTitle: '物品栏与调查册',
       feature: 'train-investigation-gameplay.png',
       extra: [
         ['train-title-gameplay.png', '主界面'],
@@ -19,24 +16,21 @@
     },
     'workplace-oasis': {
       genre: '合成养成', art: 'folio-oasis.webp', emblem: 'sprout',
-      reelNote: '从合成天气瓶到养出第一株植物。',
-      blurb: '在工位上养一株植物。把阳光、雨水和上班时的小情绪装进天气瓶，看看它最后会长成什么样。',
-      question: '同一株苗，能长出几种模样？',
-      lead: '我把植物的最终形态交给一段时间里的养护习惯来决定。水分在哪个区间停留得最久，就会长出对应的形态。',
+      blurb: '把阳光、雨水和情绪调成天气瓶，养一株植物。',
+      featureTitle: '水分与植物形态',
       feature: 'oasis-design-ui.jpg',
-      extra: [['oasis-design-ui.jpg', '新手引导 · 从合成天气瓶到养护植物']]
+      extra: [['oasis-design-ui.jpg', '新手引导']]
     },
     'band-rhythm': {
       genre: '节奏战斗', art: 'band-cover.jpg', emblem: 'beat',
-      blurb: '在棋盘上踩着节拍走位。下一拍，是抢一枚音符主动进攻，还是等对手出手再反弹？',
-      question: '漏了几拍，还有机会赢吗？',
-      lead: '一首歌有固定的长度。假如开头漏一拍就注定打不倒 Boss，后半首歌再精彩，玩家也只想重来。',
+      blurb: '踩着节拍抢音符，选择进攻或反弹。',
+      featureTitle: '漏拍与 Boss 血量',
       feature: 'band-gameplay-taptap.jpg'
     },
     'sheep-castle': {
       genre: '3D 跑酷解谜', art: 'castle-3d-cover.webp', emblem: 'moon',
-      blurb: '女巫追上来了，楼梯门却锁着。带小羊跑回厨房，在魔镜里和自己的倒影一起找出路。',
-      question: '为什么还要跑回厨房？', feature: 'castle-3d-map.webp'
+      blurb: '逃过女巫的追击，和自己的倒影一起解谜。',
+      featureTitle: '倒影与双踏板机关', feature: 'castle-3d-map.webp'
     }
   };
   const order = Object.keys(catalogue);

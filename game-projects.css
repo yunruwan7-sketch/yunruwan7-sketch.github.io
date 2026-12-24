@@ -60,8 +60,6 @@
   #games .shelf-play { position:relative; z-index:2; display:inline-flex; align-items:center; gap:7px; min-height:36px; white-space:nowrap; font-weight:600; color:var(--cream); }
   #games .shelf-play:hover { color:#fff; }
   #games :is(button,a):focus-visible { outline-color:var(--cream); }
-  #games .home-workflow-description { font-size:14px; }
-  #games .home-workflow-evidence { font-size:12px; }
   /* Each game has a full-width illustrated opening and its own palette. */
   body:is([data-view="project"],[data-view="home"]) {
     --line:#ffe8e327; --muted:#bdb7c0; --body:#dbd6de; --ink:#fff8f1;
@@ -254,9 +252,8 @@
   .event-more { color:var(--gleam); display:inline-flex; gap:4px; white-space:nowrap; }
   .design-figure { position:relative; isolation:isolate; grid-area:example; min-width:0; margin:0; align-self:center; }
   .design-figure img { display:block; width:100%; transition:transform .48s ease; }
-  .design-figure figcaption { margin:14px 0 0; color:var(--muted); font-size:13px; }
   #resource-browser { scroll-margin-top:8px; outline:0; }
-  #resource-summary { font-size:14px; }
+  #resource-summary { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   #resource-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(32px,5vw,78px); }
   .paper-link {
     display:grid; grid-template-columns:auto 1fr auto; align-items:center; height:100%; gap:18px;
@@ -266,7 +263,7 @@
   .paper-link > svg:first-child { color:var(--gleam); width:24px; height:24px; stroke-width:1.45; }
   .paper-link > svg:last-child { color:var(--muted); width:19px; height:19px; }
   .paper-name { display:grid; min-width:0; gap:5px; overflow-wrap:anywhere; }
-  .paper-name small, .paper-hint { font-size:12px; color:var(--muted); }
+  .paper-hint { font-size:12px; color:var(--muted); }
   .paper-name strong { font-size:15px; font-weight:550; line-height:1.55; }
   .paper-item:only-child { grid-column:1/-1; }
   #related-projects { padding-bottom:0; }
@@ -293,8 +290,6 @@
   }
   .design-figure .reel-zoom { overflow:hidden; border-radius:12px; box-shadow:0 0 0 1px #fff2,0 22px 36px -18px #000a; }
   .design-figure .reel-zoom:hover img { transform:scale(1.03); }
-  .design-figure figcaption { display:flex; align-items:baseline; gap:10px; line-height:1.7; }
-  .design-figure figcaption::before { content:''; display:inline-block; flex:none; width:18px; height:1px; background:var(--gleam); transform:translateY(-4px); }
   .design-work { grid-area:work; border-left:2px solid var(--gleam); padding-left:22px; }
   .design-work h3 { margin:0; font:600 16px/1.46 var(--font); letter-spacing:.06em; color:var(--cream); }
   .design-work ul { list-style:none; padding:0; margin:8px 0 0; }
@@ -387,7 +382,6 @@
     #games .home-games-grid { grid-template-columns:minmax(0,1fr); }
     .shelf-bottom { margin-top:13px; padding-top:9px; }
     .shelf-kicker { font-size:12px; }
-    #games .home-workflow-description { font-size:13px; }
     .shelf-summary { font-size:14px; }
     body:is([data-view="project"],[data-view="home"]) .header-inner { gap:4px; padding-block:9px 4px; }
     body:is([data-view="project"],[data-view="home"]) .main-nav { padding:0; }
@@ -423,7 +417,7 @@
     .design-prose, .design-work li { font-size:14.5px; }
     #resource-results { grid-template-columns:1fr; gap:0; }
     .paper-name strong { font-size:14px; }
-    #resource-summary, .all-games { font-size:12px; }
+    .all-games { font-size:12px; }
     .more-list { grid-template-columns:1fr; }
     .more-game { display:flex; align-items:center; gap:16px; }
     .more-game .more-cover { width:31%; border-radius:7px; }

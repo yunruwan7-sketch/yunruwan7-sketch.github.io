@@ -102,22 +102,17 @@
   .home-page .home-highlight-title { color:#fff2e5; font-size:15px; font-weight:600; }
   .home-page .home-highlight-text { color:#bfb9c4; font-size:13px; line-height:1.85; max-width:none; text-wrap:pretty; }
   .home-page .home-section { margin-top:76px; border-color:var(--line); }
-  .home-page .home-section-index { color:#e2bd8e; font-size:11px; }
+  .home-page .home-section-index { display:flex; align-items:center; gap:14px; color:#e2bd8e; font:italic 18px/1 Georgia,serif; letter-spacing:.02em; }
+  .home-page .home-section-index::after { content:""; width:34px; height:1px; background:currentColor; opacity:.6; }
   .home-page .home-section-title { font-size:clamp(28px,2.5vw,37px); color:#fff5e7; letter-spacing:.04em; }
-  .home-page .home-section-heading { border-color:var(--line); margin-bottom:29px; }
-  .home-page .home-workflow { background:transparent; border:none; padding:10px 0 0; }
-  .home-page .home-workflow-title { font-size:24px; }
-  .home-page .home-workflow-step { border-color:var(--line); }
-  .home-page .home-workflow-step h4 { color:#fff1e6; font-size:16px; }
-  #home-content .home-workflow-description, .home-page .home-analysis-summary, .home-page .home-analysis-insight,
-  .home-page .home-capability-application { color:#dbd6de; line-height:1.88; }
-  #home-content .home-workflow-evidence, .home-page .home-capability-evidence { color:#b5afbc; }
+  .home-page .home-section-heading { flex-direction:row; align-items:center; justify-content:flex-start; gap:15px; border-color:var(--line); margin-bottom:29px; }
+  .home-page .home-section-heading .home-section-title { margin:0 !important; }
+  .home-page .home-analysis-insight { color:#dbd6de; line-height:1.88; }
   .home-page .home-analysis-panel {
     border-color:var(--line); background:radial-gradient(ellipse at 84% 25%,#53304167,transparent 64%),#1b1922;
     border-radius:16px; box-shadow:none;
   }
   .home-page .home-analysis-title { color:#fff6e8; font-size:clamp(22px,1.95vw,28px); }
-  .home-page .home-analysis-summary { font-size:15px; }
   .home-page .home-analysis-insight { font-size:14px; }
   .home-page .home-analysis-reference { color:#e2c298; font-size:12px; }
   .home-page .home-analysis-system { border-color:var(--line); }
@@ -125,8 +120,7 @@
   .home-page .film-view { border-color:var(--line); background:radial-gradient(ellipse at 12% 80%,#3a395c55,transparent 60%),#19191e; box-shadow:none; }
   .home-page .home-capability-name h3 { color:#fff3e1; }
   .home-page .home-capability-tools { font-size:13px; }
-  .home-page .home-capability-application { font-size:15px; }
-  .home-page .home-capability-evidence { margin-top:7px; font-size:13px; }
+  .home-page .home-capability-evidence { align-self:center; color:#dbd6de; font-size:15px; line-height:1.75; }
   .home-page .home-capabilities .home-section-heading { margin:0; }
 }
 
@@ -206,11 +200,10 @@
   .home-page .home-highlight-text { font-size:13px; white-space:normal; }
   .home-page .home-section { margin-top:46px; }
   .home-page .home-section-title { font-size:28px; }
-  .home-page .home-section-index { font-size:10px; }
+  .home-page .home-section-index { font-size:16px; gap:10px; }
+  .home-page .home-section-index::after { width:24px; }
   .home-page .home-section-heading { margin-bottom:20px; }
-  .home-page .home-workflow-title { font-size:22px; }
-  .home-page .home-analysis-summary, .home-page .home-capability-application { font-size:14px; }
-  .home-page .home-capability-evidence { font-size:12px; }
+  .home-page .home-capability-evidence { font-size:14px; }
 }
 @media screen and (max-width:429px) {
   .opening-link > svg { display:none; }

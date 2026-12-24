@@ -199,7 +199,7 @@
     host.replaceChildren();
     const source = safeUrl(project.reelUrl);
     const external = safeUrl(project.reelPageUrl);
-    const label = external ? '在 TapTap 观看' : '实机演示';
+    const label = external ? 'TapTap 实机画面' : '实机演示';
     const frame = node('div', 'reel-frame');
     const cover = external ? link('', external, 'reel-cover') : control('播放实机演示', 'reel-cover');
     cover.setAttribute('aria-label', (external ? label : '播放实机演示') + ' · ' + project.title + ' ' + project.reelDuration);
@@ -240,11 +240,9 @@
     const readout = node('p', 'reel-caption');
     readout.setAttribute('aria-live', 'polite');
     // Sharing one grid cell keeps the next section fixed when a caption wraps.
-    const overview = external ? '在 TapTap 作品页选择「实机画面」观看。'
-      : project.reelNote || games.catalogue[project.id].reelNote || '';
-    const captions = [overview, ...shots.map(shot => shot.caption || shot.alt)].map(text => node('span', '', text));
+    const captions = shots.map(shot => node('span', '', shot.caption || shot.alt));
     readout.append(...captions);
-    const count = captions.length;
+    const count = shots.length + 1;
     let current = 0;
     const thumbs = [null, ...shots].map((item, i) => {
       const thumb = control(i ? '查看截图 · ' + item.alt : label, i ? 'reel-thumb game-screenshot-button' : 'reel-thumb');
@@ -271,7 +269,7 @@
       still.hidden = !current;
       frame.classList.toggle('show-still', !!current);
       host.classList.toggle('framed', cover.hidden);
-      captions.forEach((caption, i) => caption.setAttribute('aria-hidden', String(i !== current)));
+      captions.forEach((caption, i) => caption.setAttribute('aria-hidden', String(i + 1 !== current)));
       const item = shots[current - 1];
       if (item) {
         photo.src = item.src;
@@ -355,14 +353,12 @@
   function renderGameStory(project, info, shots) {
     const panel = $('#case-panel');
     const text = node('div', 'design-copy');
-    const title = node('h2', '', info.question);
+    const title = node('h2', '', info.featureTitle);
     title.id = 'design-title';
     const eyebrow = node('p', 'folio-label', '设计思路');
     eyebrow.prepend(games.icon('note'));
     text.append(eyebrow, title);
-    for (const paragraph of [project.designGoal || info.lead, project.coreDesign]) {
-      if (paragraph) text.append(node('p', 'design-prose', paragraph));
-    }
+    if (project.coreDesign) text.append(node('p', 'design-prose', project.coreDesign));
     const index = shots.findIndex(shot => shot.src.endsWith('/' + info.feature));
     const feature = shots[index];
     const art = node('figure', 'design-figure');
@@ -371,7 +367,7 @@
       zoom.setAttribute('aria-haspopup', 'dialog');
       zoom.append(picture(games.thumbnail(feature.src), feature.alt, true), games.icon('zoom'));
       zoom.addEventListener('click', () => openGallery(project, shots, index, zoom));
-      art.append(zoom, node('figcaption', '', feature.caption || feature.alt));
+      art.append(zoom);
     }
     const work = node('div', 'design-work');
     work.append(node('h3', '', project.contributionTitle || '我的职责'));
@@ -398,7 +394,7 @@
     renderGameNav(project);
     $('#project-kicker').replaceChildren(games.icon(info.emblem), node('span', '', info.genre), node('span', '', project.engine));
     setText('#project-title', games.name(project));
-    setText('#project-summary', info.synopsis || project.summary);
+    setText('#project-summary', project.summary);
     const meta = $('#project-meta');
     meta.replaceChildren();
     function fact(icon, label, value) {
@@ -428,7 +424,10 @@
       }
     });
     $('#project-actions').replaceChildren(tryGame, docs);
-    $('#game-keys').replaceChildren(games.icon('keys'), node('span', '', info.controls || project.playInstructions));
+    const keys = $('#game-keys');
+    keys.hidden = !project.playInstructions;
+    keys.replaceChildren();
+    if (project.playInstructions) keys.append(games.icon('keys'), node('span', '', project.playInstructions));
     currentStage = renderStage(project, shots);
     renderGameStory(project, info, shots);
     renderResourceBrowser(project);
@@ -492,7 +491,7 @@
         card.rel = 'noopener noreferrer';
         card.setAttribute('aria-label', '打开' + (folder ? '文件夹' : '文档') + ' · ' + resource.title);
         const caption = node('span', 'paper-name');
-        caption.append(node('small', '', groupLabel(resource.group) + (folder ? ' · 文件夹' : '')), node('strong', '', resource.title));
+        caption.append(node('strong', '', resource.shortTitle || resource.title));
         if (resource.description && !/^原文修改于/.test(resource.description)) caption.append(node('span', 'paper-hint', resource.description));
         card.append(games.icon(folder ? 'folder' : 'file'), caption, games.icon('out'));
         item.append(card);
